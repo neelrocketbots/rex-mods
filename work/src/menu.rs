@@ -115,6 +115,26 @@ fn count_words(n: usize, k: usize, word: &str) -> String {
     cut_end(&out, TOP_DETAIL)
 }
 
+/// Issues…'s detail with projects: "3 projects", "3 proj · 4 iss" (the words
+/// the top level's width allows).
+fn count_issues_detail(projects: usize, issues: usize) -> String {
+    if projects == 0 {
+        return issues.to_string();
+    }
+    let (full, short) = if issues == 0 {
+        (format!("{projects} project{}", if projects == 1 { "" } else { "s" }), format!("{projects} proj"))
+    } else {
+        (
+            format!("{projects} project{} · {issues} issue{}", if projects == 1 { "" } else { "s" }, if issues == 1 { "" } else { "s" }),
+            format!("{projects} proj · {issues} iss"),
+        )
+    };
+    if len(&full) <= TOP_DETAIL {
+        return full;
+    }
+    cut_end(&short, TOP_DETAIL)
+}
+
 /// A PR's checks: the failing ones (name, link, Actions run ID), how many
 /// run still, how many in all.
 pub struct Checks {
@@ -967,7 +987,82 @@ pub fn build(i: &In) -> Value {
         None => None,
     };
 
-    // ---- Issues…: issues to start (↩ creates the worktree), then this tab's (↩ opens Linear)
+    // ---- Issues…: the projects first (↩ goes to the project's worktree, or
+    // creates it), then issues to start (↩ creates the worktree), then this
+    // tab's (↩ opens Linear)
+    let mut proj_ids: Vec<String> = Vec::new();
+    for sg in &suggests {
+        let rroot = st(sg.get("repo"), "root").to_string();
+        let rname = basename(&rroot).to_string();
+        let list = sg.get("projects").and_then(|p| p.get("list")).unwrap_or(&Value::Null);
+        for p in as_arr(list) {
+            let (key, name) = (st(Some(p), "key"), st(Some(p), "name"));
+            let n = p.get("issues").and_then(Value::as_u64).unwrap_or(0);
+            let progress = p.get("progress").and_then(Value::as_f64).map(|x| format!("{}%", (x * 100.0).round() as i64)).unwrap_or_default();
+            let wt = p.get("worktree").filter(|w| w.is_object());
+            let (state, action, detail) = match wt {
+                Some(w) => {
+                    let (label, wpath) = (st(Some(w), "label"), st(Some(w), "path"));
+                    let tab = has_tab(label);
+                    let mut names = vec![name.to_string(), key.to_string(), label.to_string()];
+                    names.extend(s(w, "branch").map(String::from));
+                    let action = with(
+                        json!({ "type": "wt_open", "mutates": true, "repo_root": rroot, "path": wpath, "label": label, "names": names, "target": target }),
+                        confirm(
+                            format!("{} {label}?", if tab { "Go to" } else { "Open tab" }),
+                            if tab { format!("switches to its tab in {rname}") } else { format!("opens a tab in {rname}") },
+                        ),
+                    );
+                    (
+                        if tab {
+                            "tab open"
+                        } else if phone {
+                            "no tab"
+                        } else {
+                            "worktree, no tab"
+                        },
+                        action,
+                        progress,
+                    )
+                }
+                None => {
+                    let branch = st(Some(p), "branch");
+                    if branch.is_empty() {
+                        continue;
+                    }
+                    let folder = branch.rsplit('/').next().unwrap_or(branch);
+                    let tracks = truthy(p.get("tracks"));
+                    // Where the branch comes from, as long as the row allows.
+                    let base = s(p, "base").filter(|x| !x.is_empty()).unwrap_or("origin/main");
+                    let options = if tracks {
+                        vec![format!("{branch} · from origin's branch"), "from origin's branch".to_string()]
+                    } else {
+                        vec![format!("new {branch} from {base}"), format!("new branch from {base}")]
+                    };
+                    let sub = options.iter().find(|o| len(o) <= b.subtitle).cloned().unwrap_or_else(|| cut_end(&options[1], b.subtitle));
+                    let action = json!({ "type": "wt_create", "mutates": true, "repo_root": rroot, "choice": branch, "project": key, "tracks": tracks,
+                        "names": [name, key], "target": target,
+                        "confirm": { "title": format!("Create worktree {folder}?"), "subtitle": sub, "always": true } });
+                    ("no worktree yet", action, "new".to_string())
+                }
+            };
+            let state = if phone { state.replace("no worktree yet", "no worktree") } else { state.to_string() };
+            let issues = |of_your: bool| match n {
+                0 => String::new(),
+                1 => " · 1 issue".to_string(),
+                n if of_your => format!(" · {n} of your issues"),
+                n => format!(" · {n} issues"),
+            };
+            let head = if phone { String::new() } else { "project · ".to_string() };
+            let mut sub = format!("{head}{state}{}", issues(!phone));
+            if len(&sub) > b.subtitle {
+                sub = format!("{head}{state}{}", issues(false));
+            }
+            let id = if many_repos { format!("project:{rname}:{key}") } else { format!("project:{key}") };
+            proj_ids.push(rows.add(&id, name, &sub, &detail, "package", action));
+        }
+    }
+    let n_proj = proj_ids.len();
     let mut is_ids: Vec<String> = Vec::new();
     let mut seen_issues: Vec<String> = Vec::new();
     for sg in &suggests {
@@ -982,7 +1077,22 @@ pub fn build(i: &In) -> Value {
             is_ids.push(rows.add(
                 &format!("start:{key}"),
                 &format!("{key} {}", st(Some(it), "subtitle")),
-                &if many_repos { format!("{rname} · to start") } else { "to start".into() },
+                &{
+                    let project = st(Some(it), "project");
+                    // The phone's row is short: the project is the context.
+                    let word = if project.is_empty() {
+                        "to start".to_string()
+                    } else if phone {
+                        project.to_string()
+                    } else {
+                        format!("to start · {project}")
+                    };
+                    if many_repos {
+                        format!("{rname} · {word}")
+                    } else {
+                        word
+                    }
+                },
                 &state_word(st(Some(it), "detail")),
                 "plus",
                 with(
@@ -1010,8 +1120,11 @@ pub fn build(i: &In) -> Value {
         }
     }
     let n_issues = is_ids.len();
-    let issues_any = n_issues > 0;
-    panel(&mut rows, &mut views, "issues", &format!("Issues · {short}"), "Filter issues", "Go", is_ids, "menu");
+    let issues_any = n_issues > 0 || n_proj > 0;
+    let issues_detail = if n_proj > 0 { count_issues_detail(n_proj, n_issues) } else { count_words(n_issues, to_start, "to start") };
+    is_ids.splice(0..0, proj_ids);
+    let issues_hint = if n_proj > 0 { "Filter projects and issues" } else { "Filter issues" };
+    panel(&mut rows, &mut views, "issues", &format!("Issues · {short}"), issues_hint, "Go", is_ids, "menu");
 
     // ---- Links… (not the PR, its runs or this tab's issue: those have
     // their own homes) and Copy… (every link, the PR and runs too)
@@ -1137,7 +1250,7 @@ pub fn build(i: &In) -> Value {
     }
     menu.extend(pr_cat);
     if issues_any {
-        menu.push(cat(&mut rows, "menu:issues", "Issues…", &count_words(n_issues, to_start, "to start"), "tag", "issues"));
+        menu.push(cat(&mut rows, "menu:issues", "Issues…", &issues_detail, "tag", "issues"));
     }
     menu.extend(ed_row);
     if n_links > 0 {

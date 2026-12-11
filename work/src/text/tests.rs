@@ -209,3 +209,27 @@ fn a_typed_issue_id_with_no_row_shows_the_issue_from_linear() {
     build(&a, "#920", "menu", &Env { on_path: &no_path, resolve: &none, claude: false, codex: false, issue: &spy });
     assert!(!asked.get());
 }
+
+#[test]
+fn typing_a_projects_name_finds_its_row_and_never_offers_it_as_a_new_branch() {
+    let a = crate::menu::tests::with_projects("worktree-mac");
+    for (typed, id) in [
+        ("Cart polish", "t:project:cart-polish"),
+        ("cart polish", "t:project:cart-polish"),
+        ("cart-polish", "t:project:cart-polish"),
+        ("flight/cart-polish", "t:project:cart-polish"),
+        ("Loyalty points", "t:project:loyalty-points"),
+        ("checkout redesign", "t:project:checkout-redesign"),
+        ("Coupon codes", "t:project:coupon-codes"),
+    ] {
+        let p = pick(&a, typed);
+        assert_eq!(ids(&p)[0], id, "{typed}: {:?}", ids(&p));
+        assert!(!ids(&p).contains(&"w:new".to_string()), "{typed}: a project is no new branch: {:?}", ids(&p));
+    }
+    // The row found is the project's own, with its action and a subtitle that says where it is.
+    let p = pick(&a, "cart polish");
+    let r = &p["rows"]["t:project:cart-polish"];
+    assert_eq!(r["action"]["type"], "wt_create");
+    assert_eq!(r["action"]["confirm"]["always"], true);
+    assert!(js_string(&r["subtitle"]).ends_with("in Issues…"), "{}", r["subtitle"]);
+}

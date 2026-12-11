@@ -90,6 +90,7 @@ export async function build({ log = () => {} } = {}) {
   branch("MOSS-441", "flight/checkout-redesign", [["src/checkout/SavedCards.tsx", code(40, "saved cards")]], 3 * DAY);
   branch("MOSS-433", "flight/checkout-redesign", [["src/checkout/Summary.tsx", code(20, "summary")]], 8 * DAY);
   branch("MOSS-445", "flight/checkout-redesign", [["src/checkout/Address.tsx", code(20, "address")]], 1 * DAY);
+  branch("flight/loyalty-points", "master", [["docs/plans/loyalty-points.md", "# Loyalty points\n"]], 4 * DAY);
   branch("deps/vite-6", "master", [["vite.config.ts", code(5, "vite")]], 1 * DAY);
   branch("maya/webhook-retry", "master", [["src/api/webhooks.ts", code(10, "webhooks")]], 1 * DAY);
   run(`git clone -q ${bare} ${root} 2>/dev/null`);
@@ -107,6 +108,7 @@ export async function build({ log = () => {} } = {}) {
   add("MOSS-445", "MOSS-445", "flight/checkout-redesign");
   add("MOSS-433", "MOSS-433", "flight/checkout-redesign");
   add("checkout-redesign", "flight/checkout-redesign", "master");
+  add("loyalty-points", "flight/loyalty-points", "master");
   // MOSS-438: a commit not pushed yet, a plan and two files in progress.
   const w = wts["MOSS-438"];
   put(w, "src/checkout/validate.ts", code(44, "validate"));
@@ -145,13 +147,16 @@ export async function build({ log = () => {} } = {}) {
     targetDate: day(9), lead: { displayName: "Sam" }, status: { name: "In Progress", type: "started", color: "#f2c94c" } };
   const cart = { name: "Cart polish", url: "https://linear.app/acme/project/cart-polish-9a8b7c6d5e4f", slugId: "9a8b7c6d5e4f", progress: 0.1,
     targetDate: day(30), lead: null, status: { name: "Planned", type: "planned", color: "#bec2c8" } };
-  writeFileSync(join(d, "linear.json"), JSON.stringify({ teams: ["MOSS", "API"], projects: [checkout, cart], issues: [
+  const loyalty = { name: "Loyalty points", url: "https://linear.app/acme/project/loyalty-points-3c4d5e6f7a8b", slugId: "3c4d5e6f7a8b", progress: 0.18,
+    targetDate: day(40), lead: null, status: { name: "In Progress", type: "started", color: "#f2c94c" } };
+  writeFileSync(join(d, "linear.json"), JSON.stringify({ teams: ["MOSS", "API", "KITE"], projects: [checkout, cart, loyalty], issues: [
     issue("MOSS-438", "Card form validation", { project: checkout, ago: 3_600_000 }),
     issue("MOSS-441", "Saved cards list", { state: "In Review", project: checkout, ago: 5 * 3_600_000 }),
     issue("MOSS-445", "Address autocomplete", { project: checkout, ago: 2 * 3_600_000 }),
     issue("MOSS-433", "Order summary", { state: "Done", type: "completed", color: "#5e6ad2", project: checkout, mine: false }),
     issue("MOSS-450", "Promo code field", { state: "Todo", type: "unstarted", color: "#bec2c8", project: checkout, ago: 2 * DAY }),
     issue("MOSS-452", "Empty cart state", { state: "Todo", type: "unstarted", color: "#bec2c8", project: cart, ago: 3 * DAY }),
+    issue("KITE-47", "Points preview", { state: "Todo", type: "unstarted", color: "#bec2c8", project: loyalty, ago: 4 * DAY }),
   ] }));
 
   // A Rex server of our own, every unit loaded. rex.ui.pick is replaced:

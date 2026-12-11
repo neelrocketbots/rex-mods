@@ -97,7 +97,7 @@ fn the_worktrees_detail_never_counts_review_requests() {
         let d = js_string(&a["rows"]["menu:worktrees"]["detail"]);
         assert!(!d.contains("review"), "{name}: {d}");
     }
-    assert_eq!(answer_of(&load("worktree-mac"))["rows"]["menu:worktrees"]["detail"], "4 · 1 dirty");
+    assert_eq!(answer_of(&load("worktree-mac"))["rows"]["menu:worktrees"]["detail"], "5 · 1 dirty");
 }
 
 #[test]
@@ -115,6 +115,14 @@ fn empty_categories_are_hidden() {
         })
         .collect();
     f["inputs"]["suggest"]["items"] = Value::Array(items);
+    // A project alone keeps Issues… (its rows are projects), and says so.
+    let mut with_project = f.clone();
+    with_project["inputs"]["suggest"]["projects"]["list"] =
+        serde_json::json!([project("cart-polish", "Cart polish", 0, Value::Null, "flight/cart-polish", false, 0.1)]);
+    let p = answer_of(&with_project);
+    assert!(titles(&p, "menu").contains(&"Issues…".to_string()), "{:?}", titles(&p, "menu"));
+    assert_eq!(p["rows"]["menu:issues"]["detail"], "1 project");
+    f["inputs"]["suggest"]["projects"]["list"] = serde_json::json!([]);
     let a = answer_of(&f);
     let t = titles(&a, "menu");
     assert!(!t.iter().any(|x| x == "PRs…" || x == "Issues…" || x == "Files…"), "{t:?}");
@@ -166,6 +174,11 @@ fn no_titles_start_with_a_verb_nor_carry_md_or_dates() {
 /// worktree it goes to or creates.
 fn home_key(r: &Value) -> Option<String> {
     let a = &r["action"];
+    // A project row goes to its flight worktree's tab, which Worktrees… lists
+    // too: the one place a thing has two homes, by design (the mockup's B).
+    if js_string(&r["icon"]) == "package" {
+        return None;
+    }
     let ty = js_string(&a["type"]);
     let what = match ty.as_str() {
         "open_url" | "copy_url" => js_string(&a["url"]),
@@ -594,8 +607,175 @@ fn merged_counts_only_what_can_go_and_says_why_the_rest_stays() {
 fn nothing_waiting_hides_needs_you() {
     let mut f = load("other-mac");
     let items = f["inputs"]["repos"][0]["items"].as_array_mut().unwrap();
-    items.retain(|it| !matches!(it["title"].as_str(), Some("MOSS-438") | Some("MOSS-433")));
+    items.retain(|it| !matches!(it["title"].as_str(), Some("MOSS-438") | Some("MOSS-433") | Some("MOSS-441")));
     let a = answer_of(&f);
     assert!(!titles(&a, "menu").contains(&"Needs you…".to_string()), "{:?}", titles(&a, "menu"));
     assert!(a["views"].get("needs").is_none() && a["views"].get("merged").is_none());
+}
+
+// ---- Linear projects as rows in Issues…
+
+fn project(key: &str, name: &str, issues: u64, worktree: Value, branch: &str, tracks: bool, progress: f64) -> Value {
+    serde_json::json!({ "key": key, "name": name, "url": null, "state": "In Progress", "progress": progress, "issues": issues,
+        "worktree": worktree, "branch": branch, "tracks": tracks, "base": "origin/main" })
+}
+
+/// The worktree-mac fixture with three projects: one with a worktree that has a tab
+/// (the flight worktree's tab is open), one whose worktree has none, one with no worktree.
+pub fn with_projects(name: &str) -> Value {
+    let mut f = load(name);
+    let root = js_string(&f["inputs"]["suggest"]["repo"]["root"]);
+    let list = serde_json::json!([
+        project(
+            "checkout-redesign",
+            "Checkout redesign",
+            3,
+            serde_json::json!({ "path": format!("{root}/.worktrees/checkout-redesign"), "label": "checkout-redesign", "branch": "flight/checkout-redesign" }),
+            "",
+            false,
+            0.42
+        ),
+        project(
+            "loyalty-points",
+            "Loyalty points",
+            1,
+            serde_json::json!({ "path": format!("{root}/.worktrees/loyalty-points"), "label": "loyalty-points", "branch": "flight/loyalty-points" }),
+            "",
+            false,
+            0.18
+        ),
+        project("cart-polish", "Cart polish", 2, Value::Null, "flight/cart-polish", false, 0.1),
+        project("coupon-codes", "Coupon codes", 1, Value::Null, "flight/coupon-codes", true, 0.0),
+    ]);
+    f["inputs"]["suggest"]["projects"]["list"] = list;
+    for it in f["inputs"]["suggest"]["items"].as_array_mut().unwrap() {
+        if it["id"] == "issue:MOSS-450" {
+            it["project"] = serde_json::json!("Checkout redesign");
+        }
+    }
+    answer_of(&f)
+}
+
+#[test]
+fn issues_lists_the_projects_first_then_the_issues() {
+    let a = with_projects("worktree-mac");
+    let p: Vec<String> = ids(&a, "issues");
+    assert_eq!(&titles(&a, "issues")[..4], ["Checkout redesign", "Loyalty points", "Cart polish", "Coupon codes"]);
+    assert!(p[0].starts_with("project:"), "{p:?}");
+    assert!(titles(&a, "issues")[4].starts_with("MOSS-"), "issues follow the projects: {:?}", titles(&a, "issues"));
+    assert_eq!(a["views"]["issues"]["placeholder"], "Filter projects and issues");
+    let r = &a["rows"][&p[0]];
+    assert_eq!(r["icon"], "package");
+    assert_eq!(r["subtitle"], "project · tab open · 3 of your issues");
+    assert_eq!(r["detail"], "42%");
+    assert_eq!(a["rows"][&p[1]]["subtitle"], "project · worktree, no tab · 1 issue");
+    assert_eq!(a["rows"][&p[1]]["detail"], "18%");
+    assert_eq!(a["rows"][&p[2]]["subtitle"], "project · no worktree yet · 2 of your issues");
+    assert_eq!(a["rows"][&p[2]]["detail"], "new");
+}
+
+#[test]
+fn a_project_with_a_tab_goes_to_it_one_without_opens_its_tab_neither_confirms_on_the_mac() {
+    let a = with_projects("worktree-mac");
+    let p = ids(&a, "issues");
+    let root = js_string(&a["repo"]["root"]);
+    for (i, label, tab) in [(0, "checkout-redesign", true), (1, "loyalty-points", false)] {
+        let act = &a["rows"][&p[i]]["action"];
+        assert_eq!(act["type"], "wt_open", "{label}");
+        assert_eq!(act["path"], format!("{root}/.worktrees/{label}"));
+        assert_eq!(act["mutates"], true);
+        assert!(act.get("confirm").is_none(), "the Mac doesn't ask: nothing is created ({tab})");
+        assert!(act["target"]["block_id"].is_string(), "carries the tab it was made for");
+    }
+}
+
+#[test]
+fn a_project_without_a_worktree_asks_once_and_says_where_its_branch_comes_from() {
+    let a = with_projects("worktree-mac");
+    let p = ids(&a, "issues");
+    let new = &a["rows"][&p[2]]["action"];
+    assert_eq!((new["type"].clone(), new["choice"].clone(), new["tracks"].clone()), ("wt_create".into(), "flight/cart-polish".into(), false.into()));
+    assert_eq!(new["mutates"], true);
+    assert_eq!(new["confirm"]["always"], true, "created: asked on the Mac too");
+    assert_eq!(new["confirm"]["title"], "Create worktree cart-polish?");
+    assert_eq!(new["confirm"]["subtitle"], "new flight/cart-polish from origin/main");
+    let has = &a["rows"][&p[3]]["action"];
+    assert_eq!((has["choice"].clone(), has["tracks"].clone()), ("flight/coupon-codes".into(), true.into()));
+    assert_eq!(has["confirm"]["subtitle"], "flight/coupon-codes · from origin's branch");
+}
+
+#[test]
+fn an_issue_names_its_project_and_keeps_its_action() {
+    let a = with_projects("worktree-mac");
+    let r = &a["rows"]["start:MOSS-450"];
+    assert_eq!(r["subtitle"], "to start · Checkout redesign");
+    assert_eq!(r["action"]["type"], "wt_create");
+    assert_eq!(r["action"]["choice"], "MOSS-450");
+    assert!(r["action"].get("tracks").is_none());
+}
+
+#[test]
+fn issues_says_how_many_projects_and_issues_within_the_top_detail() {
+    let a = with_projects("worktree-mac");
+    let d = js_string(&a["rows"]["menu:issues"]["detail"]);
+    assert!(rows::len(&d) <= rows::TOP_DETAIL, "{d}");
+    assert!(d.starts_with("4 proj"), "{d}");
+    assert_eq!(count_issues_detail(3, 4), "3 proj · 4 iss");
+    assert_eq!(count_issues_detail(3, 0), "3 projects");
+    assert_eq!(count_issues_detail(1, 1), "1 proj · 1 iss");
+    assert_eq!(count_issues_detail(0, 4), "4");
+    assert!(rows::len(&count_issues_detail(12, 100)) <= rows::TOP_DETAIL);
+}
+
+#[test]
+fn the_phone_says_it_shorter_and_confirms_creating_naming_the_tab() {
+    let a = with_projects("worktree-phone");
+    let p = ids(&a, "issues");
+    assert_eq!(a["rows"][&p[0]]["subtitle"], "tab open · 3 issues");
+    assert_eq!(a["rows"][&p[1]]["subtitle"], "no tab · 1 issue");
+    assert_eq!(a["rows"][&p[2]]["subtitle"], "no worktree · 2 issues");
+    assert_eq!(a["rows"]["start:MOSS-450"]["subtitle"], "Checkout redesign");
+    for i in 0..4 {
+        let r = &a["rows"][&p[i]];
+        assert!(r["action"]["confirm"].is_object(), "{}: a change asks on the phone", r["title"]);
+        assert_eq!(js_string(&r["action"]["target"]["block_id"]), "block:b1");
+    }
+    assert_eq!(a["rows"][&p[0]]["action"]["confirm"]["title"], "Go to checkout-redesign?");
+    assert_eq!(a["rows"][&p[1]]["action"]["confirm"]["title"], "Open tab loyalty-points?");
+    assert_eq!(a["rows"][&p[2]]["action"]["confirm"]["title"], "Create worktree cart-polish?");
+}
+
+#[test]
+fn project_rows_keep_the_budgets_on_the_mac_and_the_phone() {
+    for (name, b) in [("worktree-mac", MAC), ("worktree-phone", PHONE)] {
+        let mut f = load(name);
+        let root = js_string(&f["inputs"]["suggest"]["repo"]["root"]);
+        f["inputs"]["suggest"]["projects"]["list"] = serde_json::json!([
+            project(
+                "a",
+                "A really long project name that goes on and on and on",
+                12,
+                serde_json::json!({ "path": format!("{root}/x"), "label": "x", "branch": "flight/x" }),
+                "",
+                false,
+                1.0
+            ),
+            project(
+                "b",
+                "Another quite long project name for the budget",
+                100,
+                Value::Null,
+                "flight/another-quite-long-project-name-for-the-budget",
+                true,
+                0.0
+            ),
+        ]);
+        let a = answer_of(&f);
+        for id in ids(&a, "issues").iter().filter(|i| i.starts_with("project:")) {
+            let r = &a["rows"][id];
+            assert!(rows::len(&js_string(&r["title"])) <= b.title, "{name} {id}");
+            assert!(rows::len(&js_string(&r["subtitle"])) <= b.subtitle, "{name} {id}: {}", r["subtitle"]);
+            assert!(rows::len(&js_string(&r["detail"])) <= b.detail, "{name} {id}: {}", r["detail"]);
+        }
+    }
 }

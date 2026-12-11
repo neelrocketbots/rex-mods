@@ -150,6 +150,8 @@ pub struct RowsIn<'a> {
     pub known: Known<'a>,
     /// origin's branches as remote-tracking refs here ("origin/flight/x"), asked only when a listed project has no worktree.
     pub remote: &'a dyn Fn() -> Vec<String>,
+    /// The repo's default base ("origin/main"), asked only when a new branch would start from it.
+    pub base: &'a dyn Fn() -> String,
     pub now: i64,
 }
 
@@ -245,6 +247,7 @@ pub fn project_rows(a: RowsIn) -> Value {
                 None => {
                     p["branch"] = json!(format!("{}{}", prefixes[0], gr.key));
                     p["tracks"] = json!(false);
+                    p["base"] = json!((a.base)());
                 }
             }
         }
@@ -716,6 +719,7 @@ mod tests {
             items,
             known: Known { issues: &iss, linear_status, projects: &pj, prefixes: &pf, no_key },
             remote: &Vec::new,
+            base: &|| "origin/main".to_string(),
             now: now(),
         })
     }
@@ -844,6 +848,7 @@ mod tests {
                     items: &[],
                     known: Known { issues: &[], linear_status: &e, projects: &e, prefixes: &[], no_key: false },
                     remote: &Vec::new,
+                    base: &|| "origin/main".to_string(),
                     now: now()
                 }),
                 json!({ "items": [], "views": {}, "count": 0, "list": [] })
@@ -871,6 +876,7 @@ mod tests {
             items: &items,
             known: Known { issues, linear_status: &e, projects: &pj, prefixes: &pf, no_key: false },
             remote: &|| remote.to_vec(),
+            base: &|| "origin/main".to_string(),
             now: now(),
         });
         out["list"].as_array().unwrap().clone()
@@ -936,7 +942,10 @@ mod tests {
         no_teams(|| {
             let new = list_for(&["origin/master".into(), "origin/flight/other".into()], &pissues(), &[]);
             let l = new.iter().find(|p| p["key"] == "loyalty-points-rewards").unwrap();
-            assert_eq!((l["branch"].clone(), l["tracks"].clone()), (json!("flight/loyalty-points-rewards"), json!(false)));
+            assert_eq!(
+                (l["branch"].clone(), l["tracks"].clone(), l["base"].clone()),
+                (json!("flight/loyalty-points-rewards"), json!(false), json!("origin/main"))
+            );
             // Origin's own spelling (filler words) wins.
             let has = list_for(&["origin/flight/loyalty-points-and-rewards".into()], &pissues(), &[]);
             let l = has.iter().find(|p| p["key"] == "loyalty-points-rewards").unwrap();

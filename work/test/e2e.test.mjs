@@ -485,6 +485,42 @@ exit 1
   assert.equal(bad.ok, false, JSON.stringify(bad));
 });
 
+// A project in Issues…: a worktree with a tab is gone to, one without gets its tab,
+// none is created (asked once, from origin's branch or new, never pushed).
+test("Issues… projects: go to the tab, open it, or create the worktree — checked again, never pushed", { skip: !REX }, () => {
+  const a = now("project:cart-polish");
+  const issues = a.views.issues.rows;
+  assert.deepEqual(issues.slice(0, 3), ["project:checkout-redesign", "project:loyalty-points", "project:cart-polish"]);
+  assert.equal(a.rows["menu:issues"].detail.length <= 14, true);
+  assert.equal(a.rows["project:checkout-redesign"].action.type, "wt_open");
+  assert.equal(a.rows["project:loyalty-points"].action.type, "wt_open");
+  assert.equal(a.rows["project:loyalty-points"].subtitle, "project · worktree, no tab · 1 issue");
+  assert.equal(a.rows["start:MOSS-452"].subtitle, "to start · Cart polish");
+  const create = a.rows["project:cart-polish"].action;
+  assert.deepEqual([create.type, create.choice, create.tracks, create.confirm.always], ["wt_create", "flight/cart-polish", false, true]);
+  assert.equal(create.confirm.subtitle, "new flight/cart-polish from origin/master");
+  const folder = join(w.root, ".worktrees", "cart-polish");
+  // origin has the branch now (said so by someone else): the row was made before it, so nothing is created.
+  const stale = act({ v: 1, id: "p", action: { ...create, tracks: true }, client: {} });
+  assert.equal(stale.out.stale, true, JSON.stringify(stale.out));
+  assert.match(stale.out.error, /look again/);
+  assert.equal(existsSync(folder), false);
+  // The tab it was made for is checked first, as for every change.
+  const moved = act({ v: 1, id: "p", action: { ...create, target: { ...create.target, block_id: "block:gone" } }, client: {} });
+  assert.equal(moved.out.stale, true);
+  assert.equal(existsSync(folder), false);
+  const ok = act({ v: 1, id: "p", action: create, client: {} });
+  assert.equal(ok.out.ok, true, JSON.stringify(ok.out));
+  assert.equal(ok.out.created, true);
+  assert.ok(existsSync(folder), "the worktree is there");
+  assert.equal(spawnSync("git", ["-C", folder, "rev-parse", "--abbrev-ref", "HEAD"], { encoding: "utf8" }).stdout.trim(), "flight/cart-polish");
+  assert.equal(spawnSync("git", ["-C", w.root, "ls-remote", "--heads", "origin", "flight/cart-polish"], { encoding: "utf8", env: w.env }).stdout.trim(), "", "never pushed");
+  // Again: the worktree exists now, so it is opened, not created.
+  const again = act({ v: 1, id: "p", action: create, client: {} });
+  assert.equal(again.out.ok, true, JSON.stringify(again.out));
+  assert.equal(again.out.created, false);
+});
+
 // Last: it removes a worktree of the demo world.
 test("Clean up merged: a dry run names what would go; no removes nothing; yes removes only the merged, clean one", { skip: !REX }, () => {
   const merged = w.wts["MOSS-433"];

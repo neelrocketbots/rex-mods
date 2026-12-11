@@ -523,8 +523,15 @@ pub fn act(r: &Value) -> Answer {
                 }
                 args.extend(["--expect-head".into(), want.to_string()]);
             }
+            // A project's branch: only while origin still has it, or still hasn't,
+            // as the confirm said ("from origin's branch" / "new branch").
+            let project = a.get("project").is_some_and(|p| !p.is_null());
+            if let Some(t) = a.get("tracks").and_then(Value::as_bool).filter(|_| project) {
+                args.extend(["--expect-tracking".into(), if t { "yes" } else { "no" }.into()]);
+            }
             match call("wt", &args, &env, 21_000) {
                 Ok(o) => (json!({ "ok": true, "select": select(&o), "created": o.get("created"), "label": o.get("label") }), 0),
+                Err(e) if project && e.contains("look again") => stale(e),
                 Err(e) => failed(e),
             }
         }

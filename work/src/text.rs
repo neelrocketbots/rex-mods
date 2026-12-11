@@ -214,7 +214,7 @@ pub fn matches(answer: &Value, text: &str, more: usize) -> Vec<(String, String)>
             let h = handles(&id, row);
             let title = js_string(&row["title"]).to_lowercase();
             let sub = js_string(&row.get("subtitle").cloned().unwrap_or(Value::Null)).to_lowercase();
-            let wt = row["action"]["type"] == "wt_open" || id.starts_with("start:");
+            let wt = row["action"]["type"] == "wt_open" || id.starts_with("start:") || id.starts_with("project:");
             let exact = h.iter().any(|x| *x == q || *x == q_nl);
             let class = if exact && wt {
                 0
@@ -263,7 +263,7 @@ fn known_worktree(answer: &Value, text: &str) -> bool {
     }
     answer["rows"].as_object().is_some_and(|rows| {
         rows.iter().any(|(id, r)| {
-            ((r["action"]["type"] == "wt_open" || id.starts_with("start:")) && handles(id, r).contains(&q))
+            ((r["action"]["type"] == "wt_open" || id.starts_with("start:") || id.starts_with("project:")) && handles(id, r).contains(&q))
                 || (id.strip_prefix("issue:").is_some_and(|k| k.to_lowercase() == q) && r["subtitle"] == "this tab")
                 || (id.starts_with("pr:") && !bare.is_empty() && id.rsplit('#').next() == Some(bare))
         })

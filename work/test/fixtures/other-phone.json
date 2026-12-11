@@ -21,7 +21,7 @@
             "subtitle": "a new worktree in storefront",
             "title": "Check out #919 in ~'s repo?"
           },
-          "head_sha": "458369fa0edc82aa0d0fae91851fe9b2f39e3ef2",
+          "head_sha": "ff727251ec905b1a8f5ba9d069cea9c85e976588",
           "mutates": true,
           "pr": 919,
           "repo_root": "/demo/Dev/storefront",
@@ -46,7 +46,7 @@
             "subtitle": "a new worktree in storefront",
             "title": "Check out #920 in ~'s repo?"
           },
-          "head_sha": "7bd603d8846d7b194781dc69d138f31c20c699b0",
+          "head_sha": "5d4904d9ff55ec57c737e345373cf27cc508ccdc",
           "mutates": true,
           "pr": 920,
           "repo_root": "/demo/Dev/storefront",
@@ -116,7 +116,7 @@
           "type": "view",
           "view": "issues"
         },
-        "detail": "2 to start",
+        "detail": "3 proj · 3 iss",
         "icon": "tag",
         "title": "Issues…"
       },
@@ -144,7 +144,7 @@
           "type": "view",
           "view": "needs"
         },
-        "detail": "2 · 1 failing",
+        "detail": "3 · 1 failing",
         "icon": "person",
         "title": "Needs you…"
       },
@@ -263,6 +263,34 @@
         "subtitle": "2 checks failing in storefront",
         "title": "MOSS-438"
       },
+      "need:/demo/Dev/storefront/.worktrees/MOSS-441": {
+        "action": {
+          "confirm": {
+            "subtitle": "switches to its tab in storefront",
+            "title": "Go to MOSS-441?"
+          },
+          "label": "MOSS-441",
+          "mutates": true,
+          "names": [
+            "MOSS-441"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b4",
+            "branch": "",
+            "label": "~",
+            "path": "/demo",
+            "session_id": "session:s2",
+            "window_id": "window:w4"
+          },
+          "type": "wt_open"
+        },
+        "detail": "ready",
+        "icon": "branch",
+        "subtitle": "approved and green in storefr…",
+        "title": "MOSS-441"
+      },
       "pr:acme/storefront#904": {
         "action": {
           "target": {
@@ -352,6 +380,123 @@
         "subtitle": "maya-k",
         "title": "#920 Retry webhooks on…"
       },
+      "project:cart-polish": {
+        "action": {
+          "choice": "flight/cart-polish",
+          "confirm": {
+            "always": true,
+            "subtitle": "new branch from origin/main",
+            "title": "Create worktree cart-polish?"
+          },
+          "mutates": true,
+          "names": [
+            "Cart polish",
+            "cart-polish"
+          ],
+          "project": "cart-polish",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b4",
+            "branch": "",
+            "label": "~",
+            "path": "/demo",
+            "session_id": "session:s2",
+            "window_id": "window:w4"
+          },
+          "tracks": false,
+          "type": "wt_create"
+        },
+        "detail": "new",
+        "icon": "package",
+        "subtitle": "no worktree · 1 issue",
+        "title": "Cart polish"
+      },
+      "project:checkout-redesign": {
+        "action": {
+          "confirm": {
+            "subtitle": "switches to its tab in storefront",
+            "title": "Go to checkout-redesign?"
+          },
+          "label": "checkout-redesign",
+          "mutates": true,
+          "names": [
+            "Checkout redesign",
+            "checkout-redesign",
+            "checkout-redesign",
+            "flight/checkout-redesign"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/checkout-redesign",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b4",
+            "branch": "",
+            "label": "~",
+            "path": "/demo",
+            "session_id": "session:s2",
+            "window_id": "window:w4"
+          },
+          "type": "wt_open"
+        },
+        "detail": "42%",
+        "icon": "package",
+        "subtitle": "tab open · 4 issues",
+        "title": "Checkout redesign"
+      },
+      "project:loyalty-points": {
+        "action": {
+          "confirm": {
+            "subtitle": "opens a tab in storefront",
+            "title": "Open tab loyalty-points?"
+          },
+          "label": "loyalty-points",
+          "mutates": true,
+          "names": [
+            "Loyalty points",
+            "loyalty-points",
+            "loyalty-points",
+            "flight/loyalty-points"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/loyalty-points",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b4",
+            "branch": "",
+            "label": "~",
+            "path": "/demo",
+            "session_id": "session:s2",
+            "window_id": "window:w4"
+          },
+          "type": "wt_open"
+        },
+        "detail": "18%",
+        "icon": "package",
+        "subtitle": "no tab · 1 issue",
+        "title": "Loyalty points"
+      },
+      "start:KITE-47": {
+        "action": {
+          "choice": "KITE-47",
+          "confirm": {
+            "subtitle": "creates a worktree in storefront",
+            "title": "Start KITE-47?"
+          },
+          "mutates": true,
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b4",
+            "branch": "",
+            "label": "~",
+            "path": "/demo",
+            "session_id": "session:s2",
+            "window_id": "window:w4"
+          },
+          "type": "wt_create"
+        },
+        "detail": "Todo",
+        "icon": "plus",
+        "subtitle": "Loyalty points",
+        "title": "KITE-47 Points preview"
+      },
       "start:MOSS-450": {
         "action": {
           "choice": "MOSS-450",
@@ -373,7 +518,7 @@
         },
         "detail": "Todo",
         "icon": "plus",
-        "subtitle": "to start",
+        "subtitle": "Checkout redesign",
         "title": "MOSS-450 Promo code fie…"
       },
       "start:MOSS-452": {
@@ -397,7 +542,7 @@
         },
         "detail": "Todo",
         "icon": "plus",
-        "subtitle": "to start",
+        "subtitle": "Cart polish",
         "title": "MOSS-452 Empty cart sta…"
       },
       "tab:window:w1": {
@@ -483,34 +628,6 @@
         "subtitle": "main checkout",
         "title": "storefront"
       },
-      "wt:/demo/Dev/storefront/.worktrees/MOSS-441": {
-        "action": {
-          "confirm": {
-            "subtitle": "switches to its tab in storefront",
-            "title": "Go to MOSS-441?"
-          },
-          "label": "MOSS-441",
-          "mutates": true,
-          "names": [
-            "MOSS-441"
-          ],
-          "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
-          "repo_root": "/demo/Dev/storefront",
-          "target": {
-            "block_id": "block:b4",
-            "branch": "",
-            "label": "~",
-            "path": "/demo",
-            "session_id": "session:s2",
-            "window_id": "window:w4"
-          },
-          "type": "wt_open"
-        },
-        "detail": "✓",
-        "icon": "branch",
-        "subtitle": "#915 · Saved cards list",
-        "title": "MOSS-441"
-      },
       "wt:/demo/Dev/storefront/.worktrees/MOSS-445": {
         "action": {
           "confirm": {
@@ -567,6 +684,34 @@
         "icon": "branch",
         "subtitle": "#904 · flight/checkout-redesi…",
         "title": "checkout-redesign"
+      },
+      "wt:/demo/Dev/storefront/.worktrees/loyalty-points": {
+        "action": {
+          "confirm": {
+            "subtitle": "opens a tab in storefront",
+            "title": "Open tab loyalty-points?"
+          },
+          "label": "loyalty-points",
+          "mutates": true,
+          "names": [
+            "loyalty-points",
+            "flight/loyalty-points"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/loyalty-points",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b4",
+            "branch": "",
+            "label": "~",
+            "path": "/demo",
+            "session_id": "session:s2",
+            "window_id": "window:w4"
+          },
+          "type": "wt_open"
+        },
+        "icon": "branch",
+        "subtitle": "flight/loyalty-points",
+        "title": "loyalty-points"
       }
     },
     "target": {
@@ -593,10 +738,14 @@
       },
       "issues": {
         "confirm": "Go",
-        "placeholder": "Filter issues",
+        "placeholder": "Filter projects and issues",
         "rows": [
+          "project:checkout-redesign",
+          "project:loyalty-points",
+          "project:cart-polish",
           "start:MOSS-450",
           "start:MOSS-452",
+          "start:KITE-47",
           "nav:back"
         ],
         "title": "Issues · ~"
@@ -639,6 +788,7 @@
         "placeholder": "Filter worktrees",
         "rows": [
           "need:/demo/Dev/storefront/.worktrees/MOSS-438",
+          "need:/demo/Dev/storefront/.worktrees/MOSS-441",
           "menu:merged",
           "nav:back"
         ],
@@ -675,7 +825,7 @@
         "placeholder": "Filter worktrees",
         "rows": [
           "wt:/demo/Dev/storefront/.worktrees/MOSS-445",
-          "wt:/demo/Dev/storefront/.worktrees/MOSS-441",
+          "wt:/demo/Dev/storefront/.worktrees/loyalty-points",
           "wt:/demo/Dev/storefront/.worktrees/checkout-redesign",
           "wt:/demo/Dev/storefront",
           "checkout:acme/storefront#920",
@@ -721,13 +871,14 @@
       "remote": true,
       "root": null
     },
+    "next": null,
     "repos": [
       {
         "counts": {
-          "issue": 2,
+          "issue": 3,
           "pr": 2,
-          "project": 2,
-          "worktree": 6
+          "project": 3,
+          "worktree": 7
         },
         "device": "Alex’s iPhone",
         "errors": [],
@@ -750,6 +901,8 @@
                 "state": "failing",
                 "total": 14
               },
+              "decision": null,
+              "head": "769999ad6a9fe275834c47cefdf2a8e186050682",
               "number": 912,
               "state": "open"
             },
@@ -788,11 +941,28 @@
                 "state": "passing",
                 "total": 14
               },
+              "decision": "APPROVED",
+              "head": "812aed0a328fc7512eced366a11eed5ecee0bd2f",
               "number": 915,
               "state": "open"
             },
             "subtitle": "#915 · Saved cards list",
             "title": "MOSS-441"
+          },
+          {
+            "branch": "flight/loyalty-points",
+            "detail": "",
+            "dirty": 0,
+            "exists": true,
+            "here": false,
+            "icon": "branch",
+            "id": "wt:/demo/Dev/storefront/.worktrees/loyalty-points",
+            "issue": null,
+            "kind": "worktree",
+            "path": "/demo/Dev/storefront/.worktrees/loyalty-points",
+            "pr": null,
+            "subtitle": "flight/loyalty-points",
+            "title": "loyalty-points"
           },
           {
             "branch": "flight/checkout-redesign",
@@ -811,6 +981,8 @@
                 "state": "pending",
                 "total": 14
               },
+              "decision": null,
+              "head": "cad9dbc950e3a7f64927af889f046d8953be6b8b",
               "number": 904,
               "state": "draft"
             },
@@ -845,11 +1017,14 @@
             "path": "/demo/Dev/storefront/.worktrees/MOSS-433",
             "pr": {
               "ci": null,
+              "decision": null,
+              "head": "76944a50139e59b7fd8630566ab723d4c122854c",
               "number": 900,
               "state": "merged"
             },
             "subtitle": "#900 · Order summary",
-            "title": "MOSS-433"
+            "title": "MOSS-433",
+            "unpushed": 0
           },
           {
             "detail": "Todo",
@@ -857,6 +1032,7 @@
             "icon": "tag",
             "id": "issue:MOSS-450",
             "kind": "issue",
+            "project": "Checkout redesign",
             "subtitle": "Promo code field",
             "title": "MOSS-450",
             "url": "https://linear.app/acme/issue/MOSS-450/promo-code-field"
@@ -867,15 +1043,27 @@
             "icon": "tag",
             "id": "issue:MOSS-452",
             "kind": "issue",
+            "project": "Cart polish",
             "subtitle": "Empty cart state",
             "title": "MOSS-452",
             "url": "https://linear.app/acme/issue/MOSS-452/empty-cart-state"
           },
           {
+            "detail": "Todo",
+            "exists": false,
+            "icon": "tag",
+            "id": "issue:KITE-47",
+            "kind": "issue",
+            "project": "Loyalty points",
+            "subtitle": "Points preview",
+            "title": "KITE-47",
+            "url": "https://linear.app/acme/issue/KITE-47/points-preview"
+          },
+          {
             "author": "maya-k",
             "detail": "review · 5h",
             "exists": false,
-            "headSha": "7bd603d8846d7b194781dc69d138f31c20c699b0",
+            "headSha": "5d4904d9ff55ec57c737e345373cf27cc508ccdc",
             "icon": "link",
             "id": "pr:920",
             "kind": "pr",
@@ -889,7 +1077,7 @@
             "author": "sam-demo",
             "detail": "1d",
             "exists": false,
-            "headSha": "458369fa0edc82aa0d0fae91851fe9b2f39e3ef2",
+            "headSha": "ff727251ec905b1a8f5ba9d069cea9c85e976588",
             "icon": "link",
             "id": "pr:919",
             "kind": "pr",
@@ -908,7 +1096,7 @@
         },
         "notes": {},
         "projects": {
-          "count": 2,
+          "count": 3,
           "items": [
             {
               "detail": "5 worktrees · ends Sun",
@@ -935,6 +1123,8 @@
                   "state": "failing",
                   "total": 14
                 },
+                "decision": null,
+                "head": "769999ad6a9fe275834c47cefdf2a8e186050682",
                 "number": 912,
                 "state": "open"
               },
@@ -973,6 +1163,8 @@
                   "state": "passing",
                   "total": 14
                 },
+                "decision": "APPROVED",
+                "head": "812aed0a328fc7512eced366a11eed5ecee0bd2f",
                 "number": 915,
                 "state": "open"
               },
@@ -996,6 +1188,8 @@
                   "state": "pending",
                   "total": 14
                 },
+                "decision": null,
+                "head": "cad9dbc950e3a7f64927af889f046d8953be6b8b",
                 "number": 904,
                 "state": "draft"
               },
@@ -1016,11 +1210,14 @@
               "path": "/demo/Dev/storefront/.worktrees/MOSS-433",
               "pr": {
                 "ci": null,
+                "decision": null,
+                "head": "76944a50139e59b7fd8630566ab723d4c122854c",
                 "number": 900,
                 "state": "merged"
               },
               "subtitle": "#900 · Order summary",
-              "title": "MOSS-433"
+              "title": "MOSS-433",
+              "unpushed": 0
             },
             {
               "detail": "Todo",
@@ -1028,9 +1225,44 @@
               "icon": "tag",
               "id": "issue:MOSS-450",
               "kind": "issue",
+              "project": "Checkout redesign",
               "subtitle": "Promo code field",
               "title": "MOSS-450",
               "url": "https://linear.app/acme/issue/MOSS-450/promo-code-field"
+            },
+            {
+              "detail": "1 worktree",
+              "icon": "tag",
+              "id": "tab:proj:loyalty-points",
+              "kind": "project",
+              "subtitle": "In Progress · 18%",
+              "title": "Loyalty points"
+            },
+            {
+              "branch": "flight/loyalty-points",
+              "detail": "",
+              "dirty": 0,
+              "exists": true,
+              "here": false,
+              "icon": "branch",
+              "id": "wt:/demo/Dev/storefront/.worktrees/loyalty-points",
+              "issue": null,
+              "kind": "worktree",
+              "path": "/demo/Dev/storefront/.worktrees/loyalty-points",
+              "pr": null,
+              "subtitle": "flight/loyalty-points",
+              "title": "loyalty-points"
+            },
+            {
+              "detail": "Todo",
+              "exists": false,
+              "icon": "tag",
+              "id": "issue:KITE-47",
+              "kind": "issue",
+              "project": "Loyalty points",
+              "subtitle": "Points preview",
+              "title": "KITE-47",
+              "url": "https://linear.app/acme/issue/KITE-47/points-preview"
             },
             {
               "detail": "1 issue",
@@ -1046,9 +1278,49 @@
               "icon": "tag",
               "id": "issue:MOSS-452",
               "kind": "issue",
+              "project": "Cart polish",
               "subtitle": "Empty cart state",
               "title": "MOSS-452",
               "url": "https://linear.app/acme/issue/MOSS-452/empty-cart-state"
+            }
+          ],
+          "list": [
+            {
+              "issues": 4,
+              "key": "checkout-redesign",
+              "name": "Checkout redesign",
+              "progress": 0.42,
+              "state": "In Progress",
+              "url": "https://linear.app/acme/project/checkout-redesign-5f2a9c1e7b3d",
+              "worktree": {
+                "branch": "flight/checkout-redesign",
+                "label": "checkout-redesign",
+                "path": "/demo/Dev/storefront/.worktrees/checkout-redesign"
+              }
+            },
+            {
+              "issues": 1,
+              "key": "loyalty-points",
+              "name": "Loyalty points",
+              "progress": 0.18,
+              "state": "In Progress",
+              "url": "https://linear.app/acme/project/loyalty-points-3c4d5e6f7a8b",
+              "worktree": {
+                "branch": "flight/loyalty-points",
+                "label": "loyalty-points",
+                "path": "/demo/Dev/storefront/.worktrees/loyalty-points"
+              }
+            },
+            {
+              "branch": "flight/cart-polish",
+              "issues": 1,
+              "key": "cart-polish",
+              "name": "Cart polish",
+              "progress": 0.1,
+              "state": "Planned",
+              "tracks": false,
+              "url": "https://linear.app/acme/project/cart-polish-9a8b7c6d5e4f",
+              "worktree": null
             }
           ],
           "views": {
@@ -1060,6 +1332,7 @@
                   "icon": "tag",
                   "id": "issue:MOSS-452",
                   "kind": "issue",
+                  "project": "Cart polish",
                   "subtitle": "Empty cart state",
                   "title": "MOSS-452",
                   "url": "https://linear.app/acme/issue/MOSS-452/empty-cart-state"
@@ -1089,6 +1362,8 @@
                       "state": "failing",
                       "total": 14
                     },
+                    "decision": null,
+                    "head": "769999ad6a9fe275834c47cefdf2a8e186050682",
                     "number": 912,
                     "state": "open"
                   },
@@ -1127,6 +1402,8 @@
                       "state": "passing",
                       "total": 14
                     },
+                    "decision": "APPROVED",
+                    "head": "812aed0a328fc7512eced366a11eed5ecee0bd2f",
                     "number": 915,
                     "state": "open"
                   },
@@ -1150,6 +1427,8 @@
                       "state": "pending",
                       "total": 14
                     },
+                    "decision": null,
+                    "head": "cad9dbc950e3a7f64927af889f046d8953be6b8b",
                     "number": 904,
                     "state": "draft"
                   },
@@ -1170,11 +1449,14 @@
                   "path": "/demo/Dev/storefront/.worktrees/MOSS-433",
                   "pr": {
                     "ci": null,
+                    "decision": null,
+                    "head": "76944a50139e59b7fd8630566ab723d4c122854c",
                     "number": 900,
                     "state": "merged"
                   },
                   "subtitle": "#900 · Order summary",
-                  "title": "MOSS-433"
+                  "title": "MOSS-433",
+                  "unpushed": 0
                 },
                 {
                   "detail": "Todo",
@@ -1182,6 +1464,7 @@
                   "icon": "tag",
                   "id": "issue:MOSS-450",
                   "kind": "issue",
+                  "project": "Checkout redesign",
                   "subtitle": "Promo code field",
                   "title": "MOSS-450",
                   "url": "https://linear.app/acme/issue/MOSS-450/promo-code-field"
@@ -1213,6 +1496,45 @@
                   "path": "/demo/Dev/storefront/.worktrees/MOSS-433"
                 }
               ]
+            },
+            "loyalty-points": {
+              "items": [
+                {
+                  "branch": "flight/loyalty-points",
+                  "detail": "",
+                  "dirty": 0,
+                  "exists": true,
+                  "here": false,
+                  "icon": "branch",
+                  "id": "wt:/demo/Dev/storefront/.worktrees/loyalty-points",
+                  "issue": null,
+                  "kind": "worktree",
+                  "path": "/demo/Dev/storefront/.worktrees/loyalty-points",
+                  "pr": null,
+                  "subtitle": "flight/loyalty-points",
+                  "title": "loyalty-points"
+                },
+                {
+                  "detail": "Todo",
+                  "exists": false,
+                  "icon": "tag",
+                  "id": "issue:KITE-47",
+                  "kind": "issue",
+                  "project": "Loyalty points",
+                  "subtitle": "Points preview",
+                  "title": "KITE-47",
+                  "url": "https://linear.app/acme/issue/KITE-47/points-preview"
+                }
+              ],
+              "name": "Loyalty points",
+              "title": "Loyalty points · 1 worktree",
+              "url": "https://linear.app/acme/project/loyalty-points-3c4d5e6f7a8b",
+              "worktrees": [
+                {
+                  "label": "loyalty-points",
+                  "path": "/demo/Dev/storefront/.worktrees/loyalty-points"
+                }
+              ]
             }
           }
         },
@@ -1221,7 +1543,7 @@
             "author": "maya-k",
             "draft": false,
             "head": "maya/webhook-retry",
-            "headSha": "7bd603d8846d7b194781dc69d138f31c20c699b0",
+            "headSha": "5d4904d9ff55ec57c737e345373cf27cc508ccdc",
             "mine": false,
             "number": 920,
             "review": true,
@@ -1232,7 +1554,7 @@
             "author": "sam-demo",
             "draft": false,
             "head": "deps/vite-6",
-            "headSha": "458369fa0edc82aa0d0fae91851fe9b2f39e3ef2",
+            "headSha": "ff727251ec905b1a8f5ba9d069cea9c85e976588",
             "mine": true,
             "number": 919,
             "review": false,
@@ -1243,7 +1565,7 @@
             "author": "sam-demo",
             "draft": false,
             "head": "MOSS-438",
-            "headSha": "ca8c74cdd2ae11de22219e3c5a9b152c353b00e5",
+            "headSha": "769999ad6a9fe275834c47cefdf2a8e186050682",
             "mine": true,
             "number": 912,
             "review": false,
@@ -1254,7 +1576,7 @@
             "author": "sam-demo",
             "draft": false,
             "head": "MOSS-441",
-            "headSha": "abc72e5c3c8a3d444cf9b045b41e15d475b556ab",
+            "headSha": "812aed0a328fc7512eced366a11eed5ecee0bd2f",
             "mine": true,
             "number": 915,
             "review": false,
@@ -1265,7 +1587,7 @@
             "author": "sam-demo",
             "draft": true,
             "head": "flight/checkout-redesign",
-            "headSha": "1470cf24319a62ded648060f459e10dc7b2b9301",
+            "headSha": "cad9dbc950e3a7f64927af889f046d8953be6b8b",
             "mine": true,
             "number": 904,
             "review": false,
