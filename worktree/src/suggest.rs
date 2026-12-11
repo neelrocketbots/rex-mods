@@ -470,6 +470,7 @@ pub fn suggest(repo: &Repo, text: &str, cwd: Option<&str>, compact: bool, early:
             worktrees: &list,
             items: &out.items,
             known: Known { issues: &c.issues, linear_status: &c.linear_status, projects: &c.projects, prefixes: &settings.prefixes, no_key: c.no_key },
+            remote: &|| crate::git::remote_branches(root),
             now,
         })
     } else {

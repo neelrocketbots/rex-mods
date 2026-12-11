@@ -661,7 +661,7 @@ pub fn palette_items(a: PaletteIn) -> Palette {
         rows.push(json!({ "id": format!("issue:{id}"), "kind": "issue", "title": i.get("id").cloned().unwrap_or(Value::Null),
             "subtitle": i.get("title").filter(|t| !t.is_null()).cloned().unwrap_or(json!("")),
             "detail": i.get("state").filter(|t| !t.is_null()).cloned().unwrap_or(json!("")), "icon": "tag", "exists": false,
-            "url": i.get("url").cloned().unwrap_or(Value::Null) }));
+            "url": i.get("url").cloned().unwrap_or(Value::Null), "project": i.get("project").filter(|p| !p.is_null()).cloned().unwrap_or(Value::Null) }));
         n_issue += 1;
     }
     let num = q.strip_prefix('#').unwrap_or(q);

@@ -263,6 +263,21 @@ test("suggest: the Projects source groups worktrees by Linear project (issue or 
   assert.ok(!r.out.items.some((i) => i.kind === "project"));
 });
 
+test("suggest: projects.list has the projects with a flight worktree or one of your issues, from the cache", () => {
+  const t = setup();
+  assert.equal(t.wt(["create", "flight/checkout-redesign", "--json"]).code, 0);
+  assert.equal(t.wt(["refresh", "--json"]).code, 0);
+  const r = t.wt(["suggest", "--json"]);
+  assert.equal(r.code, 0, r.stderr);
+  const p = r.out.projects.list.find((x) => x.key === "checkout-redesign");
+  assert.ok(p, JSON.stringify(r.out.projects.list));
+  assert.equal(p.name, "Checkout redesign");
+  assert.deepEqual(p.worktree, { path: join(t.repo, ".worktrees", "checkout-redesign"), label: "checkout-redesign", branch: "flight/checkout-redesign" });
+  assert.ok(p.issues >= 1, "your open issues in it");
+  assert.ok(r.out.items.filter((i) => i.kind === "issue").every((i) => "project" in i));
+  assert.ok(r.out.items.some((i) => i.kind === "issue" && i.project === "Checkout redesign"));
+});
+
 test("create an issue: its Linear project's flight branch is the base", () => {
   const t = setup();
   const r = t.wt(["create", "MOSS-438", "--json"]);

@@ -11,7 +11,7 @@ use rexmods::names::{linear_id, project_slug};
 use rexmods::sys::{now_ms, plural};
 use rexmods::util::{days_from_civil, local_date, s, weekday_short};
 
-use crate::parse::{js_round, slug_words, Wt};
+use crate::parse::{js_round, project_branch, slug_words, Wt};
 
 pub const PROJECTS: &str = "linear-projects.json";
 
@@ -113,6 +113,10 @@ struct Group {
     wts: Vec<Value>,
     rows: Vec<Value>,
     issue_rows: Vec<Value>,
+    /// The worktree on this project's own flight branch: { path, label, branch }.
+    flight: Option<Value>,
+    /// Your open issues in it.
+    issues: usize,
 }
 
 impl Group {
@@ -127,6 +131,8 @@ impl Group {
             wts: vec![],
             rows: vec![],
             issue_rows: vec![],
+            flight: None,
+            issues: 0,
         }
     }
     fn fill(&mut self, p: &Value) {
@@ -142,6 +148,8 @@ pub struct RowsIn<'a> {
     pub worktrees: &'a [Wt],
     pub items: &'a [Value],
     pub known: Known<'a>,
+    /// origin's branches as remote-tracking refs here ("origin/flight/x"), asked only when a listed project has no worktree.
+    pub remote: &'a dyn Fn() -> Vec<String>,
     pub now: i64,
 }
 
@@ -176,6 +184,9 @@ pub fn project_rows(a: RowsIn) -> Value {
         if row.get("done").is_some_and(|d| rexmods::util::truthy(Some(d))) {
             entry["done"] = json!(true);
         }
+        if gr.flight.is_none() && w.branch.as_deref().and_then(|b| project_slug(b, a.known.prefixes)).is_some() {
+            gr.flight = Some(json!({ "path": w.path, "label": w.label, "branch": w.branch }));
+        }
         gr.wts.push(entry);
         if pending {
             // Its project not known yet: say so (not a bare "…").
@@ -193,6 +204,51 @@ pub fn project_rows(a: RowsIn) -> Value {
         if rexmods::util::truthy(i.get("project")) {
             group(&mut groups, &from_issue(i)).issue_rows.push((*row).clone());
         }
+    }
+    // Your open issues per project (those with a worktree have no row, and a
+    // typed text hides rows: the count doesn't depend on either).
+    let mut held: Vec<Group> = Vec::new();
+    for i in a.known.issues.iter().filter(|i| rexmods::util::truthy(i.get("project"))) {
+        let p = from_issue(i);
+        let key = s(&p, "key").unwrap_or("");
+        match groups.iter_mut().chain(held.iter_mut()).find(|g| g.key == key) {
+            Some(g) => {
+                g.issues += 1;
+                g.fill(&p);
+            }
+            None => {
+                let mut g = Group::of(&p);
+                g.issues = 1;
+                held.push(g);
+            }
+        }
+    }
+    // The projects ⌘E lists: those with one of your open issues or a worktree
+    // on their own flight branch, not the finished ones.
+    let mut remote: Option<Vec<String>> = None;
+    let mut list: Vec<Value> = Vec::new();
+    for gr in groups.iter().chain(&held) {
+        if (gr.issues == 0 && gr.flight.is_none()) || finished(gr.state.as_str().unwrap_or("")) {
+            continue;
+        }
+        let mut p =
+            json!({ "key": gr.key, "name": gr.name, "url": gr.url, "state": gr.state, "progress": gr.progress, "issues": gr.issues, "worktree": gr.flight });
+        if gr.flight.is_none() {
+            let have = remote.get_or_insert_with(|| (a.remote)());
+            let prefixes: Vec<&str> = if a.known.prefixes.is_empty() { vec!["flight/"] } else { a.known.prefixes.iter().map(String::as_str).collect() };
+            let name = rexmods::util::js_string(&gr.name);
+            match project_branch(&name, have, &prefixes, rexmods::repo::REMOTE) {
+                Some(b) => {
+                    p["branch"] = json!(b.strip_prefix(&format!("{}/", rexmods::repo::REMOTE)).unwrap_or(&b));
+                    p["tracks"] = json!(true);
+                }
+                None => {
+                    p["branch"] = json!(format!("{}{}", prefixes[0], gr.key));
+                    p["tracks"] = json!(false);
+                }
+            }
+        }
+        list.push(p);
     }
     let mut items: Vec<Value> = Vec::new();
     let mut views = Map::new();
@@ -217,7 +273,12 @@ pub fn project_rows(a: RowsIn) -> Value {
     if !none.rows.is_empty() {
         add(&none, "folder");
     }
-    json!({ "items": items, "views": views, "count": count })
+    json!({ "items": items, "views": views, "count": count, "list": list })
+}
+
+/// A project Linear has finished or cancelled.
+fn finished(state: &str) -> bool {
+    matches!(state, "Completed" | "Canceled" | "Cancelled")
 }
 
 /// For wt refresh: the projects that worktrees' flight branches name, kept
@@ -650,7 +711,13 @@ mod tests {
 
     fn rows_for(items: &[Value], linear_status: &Map<String, Value>, no_key: bool) -> Value {
         let (wts, iss, pj, pf) = (pwts(), pissues(), pprojects(), prefixes());
-        project_rows(RowsIn { worktrees: &wts, items, known: Known { issues: &iss, linear_status, projects: &pj, prefixes: &pf, no_key }, now: now() })
+        project_rows(RowsIn {
+            worktrees: &wts,
+            items,
+            known: Known { issues: &iss, linear_status, projects: &pj, prefixes: &pf, no_key },
+            remote: &Vec::new,
+            now: now(),
+        })
     }
 
     fn projects_out() -> Value {
@@ -776,9 +843,10 @@ mod tests {
                     worktrees: &[],
                     items: &[],
                     known: Known { issues: &[], linear_status: &e, projects: &e, prefixes: &[], no_key: false },
+                    remote: &Vec::new,
                     now: now()
                 }),
-                json!({ "items": [], "views": {}, "count": 0 })
+                json!({ "items": [], "views": {}, "count": 0, "list": [] })
             );
             let items = items_for("KITE-43", &plinear(), Map::new(), true);
             let out = rows_for(&items, &plinear(), false);
@@ -792,6 +860,87 @@ mod tests {
             let items = items_for("", &plinear(), Map::new(), false);
             let out = rows_for(&items, &plinear(), false);
             assert_eq!(out["items"].as_array().unwrap().iter().find(|i| i["id"] == "wt:/r/.worktrees/MOSS-2").unwrap()["detail"], "project: looking up");
+        });
+    }
+
+    fn list_for(remote: &[String], issues: &[Value], wts: &[Wt]) -> Vec<Value> {
+        let (pj, pf, e) = (pprojects(), prefixes(), Map::new());
+        let items = run(&P { worktrees: wts.to_vec(), issues: issues.to_vec(), cwd: Some("/".into()), ..Default::default() }).0;
+        let out = project_rows(RowsIn {
+            worktrees: wts,
+            items: &items,
+            known: Known { issues, linear_status: &e, projects: &pj, prefixes: &pf, no_key: false },
+            remote: &|| remote.to_vec(),
+            now: now(),
+        });
+        out["list"].as_array().unwrap().clone()
+    }
+
+    #[test]
+    fn the_list_has_projects_holding_your_issues_and_projects_with_a_flight_worktree() {
+        no_teams(|| {
+            let list = list_for(&[], &pissues(), &pwts());
+            let names: Vec<&str> = list.iter().map(|p| p["name"].as_str().unwrap()).collect();
+            assert_eq!(names, ["Checkout redesign: cart & payment", "Loyalty points & rewards"], "not No project, not an issue-less project");
+            let c = &list[0];
+            assert_eq!(c["key"], "checkout-redesign-cart-payment");
+            assert_eq!(c["issues"], 2, "your open issues in it: KITE-44, KITE-50");
+            assert_eq!(
+                c["worktree"],
+                json!({ "path": "/r/.worktrees/checkout-redesign", "label": "checkout-redesign", "branch": "flight/checkout-redesign-cart-and-payment" })
+            );
+            assert_eq!(c["progress"], 0.24);
+            // Issue worktrees don't make a project's worktree: only its flight branch does.
+            let l = &list[1];
+            assert_eq!((l["issues"].clone(), l["worktree"].clone()), (json!(1), Value::Null));
+        });
+    }
+
+    #[test]
+    fn an_issue_row_names_its_project() {
+        no_teams(|| {
+            let items = items_for("", &plinear(), Map::new(), true);
+            assert_eq!(by(&items, "issue:KITE-50")["project"], "Checkout redesign: cart & payment");
+            assert_eq!(by(&items, "issue:MOSS-9")["project"], Value::Null);
+        });
+    }
+
+    #[test]
+    fn a_project_with_a_flight_worktree_is_listed_without_an_issue_of_yours() {
+        no_teams(|| {
+            let list = list_for(&[], &[], &pwts());
+            assert_eq!(list.len(), 1);
+            assert_eq!(list[0]["issues"], 0);
+            assert_eq!(list[0]["name"], "Checkout redesign: cart & payment");
+        });
+    }
+
+    #[test]
+    fn finished_and_cancelled_projects_are_not_listed() {
+        no_teams(|| {
+            for state in ["Completed", "Canceled", "Cancelled"] {
+                let mut iss = pissues();
+                for i in iss.iter_mut().filter(|i| i["project"] == "Loyalty points & rewards") {
+                    i["projectState"] = json!(state);
+                }
+                let list = list_for(&[], &iss, &[]);
+                assert!(!list.iter().any(|p| p["key"] == "loyalty-points-rewards"), "{state}");
+            }
+            let list = list_for(&[], &pissues(), &[]);
+            assert!(list.iter().any(|p| p["key"] == "loyalty-points-rewards"));
+        });
+    }
+
+    #[test]
+    fn a_project_without_a_worktree_says_its_branch_and_whether_origin_has_it() {
+        no_teams(|| {
+            let new = list_for(&["origin/master".into(), "origin/flight/other".into()], &pissues(), &[]);
+            let l = new.iter().find(|p| p["key"] == "loyalty-points-rewards").unwrap();
+            assert_eq!((l["branch"].clone(), l["tracks"].clone()), (json!("flight/loyalty-points-rewards"), json!(false)));
+            // Origin's own spelling (filler words) wins.
+            let has = list_for(&["origin/flight/loyalty-points-and-rewards".into()], &pissues(), &[]);
+            let l = has.iter().find(|p| p["key"] == "loyalty-points-rewards").unwrap();
+            assert_eq!((l["branch"].clone(), l["tracks"].clone()), (json!("flight/loyalty-points-and-rewards"), json!(true)));
         });
     }
 
