@@ -1,0 +1,13 @@
+⏺ Bash(gh pr checks 962)
+
+  ⎿  Install dependencies    pass    1m50s   https://github.com/acme/storefront/actions/runs/61358984061/job/802780914865
+     Lint / changed files      pass    1m46s   https://github.com/acme/storefront/actions/runs/61358984061/job/802780914875
+     Secrets / scan      pass    21s     https://github.com/acme/storefront/actions/runs/61358984636/job/802780472342
+     Required        pass    9s      https://github.com/acme/storefront/actions/runs/61358984061/job/802787241177
+     Deps: project report pass    5s      https://deps.example.dev/dashboard/org/acme/sbom/1f2e3d4c-5b6a-4789-a012-3456789abcde
+     Deps: PR alerts    pass    25s     https://deps.example.dev
+     Unit tests      pass    14m18s  https://github.com/acme/storefront/actions/runs/61358984061/job/802780914471
+     merge-conflicts   pass    53s     https://github.com/acme/storefront/actions/runs/61358978442/job/802780452109
+     labeler / apply       pass    8s      https://github.com/acme/storefront/actions/runs/61358984550/job/802780472122
+     report  pass    22s     https://github.com/acme/storefront/actions/runs/61358984073/job/802780469993
+  ⎿  (another command ran in this repository at the same time; a change made by either may show under either result)

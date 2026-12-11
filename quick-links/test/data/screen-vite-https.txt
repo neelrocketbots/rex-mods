@@ -1,0 +1,7 @@
+alex@Alexs-MacBook-Pro vitex.UYKy % node /Users/alex/Dev/storefront/node_modules/vite/bin/vite.js --config /tmp/vitex.UYKy/vite.config.mjs
+
+  VITE v8.1.6  ready in 331 ms
+
+  ➜  Local:   https://localhost:18080/
+  ➜  Network: https://192.168.0.103:18080/
+  ➜  press h + enter to show help

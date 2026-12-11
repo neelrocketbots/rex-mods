@@ -1,0 +1,1932 @@
+{
+  "answer": {
+    "client": {
+      "device": "Alex’s iPhone",
+      "remote": true
+    },
+    "context": "worktree",
+    "loading": false,
+    "repo": {
+      "editor": "Zed",
+      "linear": "https://linear.app/acme",
+      "name": "storefront",
+      "root": "/demo/Dev/storefront",
+      "slug": "acme/storefront"
+    },
+    "rows": {
+      "checkout:acme/storefront#919": {
+        "action": {
+          "choice": "#919",
+          "confirm": {
+            "subtitle": "a new worktree in storefront",
+            "title": "Check out #919 in MOSS-441's repo?"
+          },
+          "head_sha": "458369fa0edc82aa0d0fae91851fe9b2f39e3ef2",
+          "mutates": true,
+          "pr": 919,
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_create"
+        },
+        "icon": "plus",
+        "subtitle": "check out",
+        "title": "#919 Bump Vite to 6"
+      },
+      "checkout:acme/storefront#920": {
+        "action": {
+          "choice": "#920",
+          "confirm": {
+            "subtitle": "a new worktree in storefront",
+            "title": "Check out #920 in MOSS-441's repo?"
+          },
+          "head_sha": "7bd603d8846d7b194781dc69d138f31c20c699b0",
+          "mutates": true,
+          "pr": 920,
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_create"
+        },
+        "detail": "rev",
+        "icon": "plus",
+        "subtitle": "maya-k · check out",
+        "title": "#920 Retry webhooks on…"
+      },
+      "checks:acme/storefront#915": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://github.com/acme/storefront/pull/915/checks"
+        },
+        "detail": "✓",
+        "icon": "gear",
+        "subtitle": "14 of 14 passed",
+        "title": "Checks"
+      },
+      "copy:issue": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "copy_url",
+          "url": "https://linear.app/acme/issue/MOSS-441/saved-cards-list",
+          "what": "MOSS-441"
+        },
+        "icon": "link",
+        "subtitle": "…/MOSS-441/saved-cards-list",
+        "title": "MOSS-441"
+      },
+      "copy:pr": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "copy_url",
+          "url": "https://github.com/acme/storefront/pull/915",
+          "what": "#915 Saved cards list"
+        },
+        "detail": "PR",
+        "icon": "link",
+        "subtitle": "…/acme/storefront/pull/915",
+        "title": "#915 Saved cards list"
+      },
+      "copy:project": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "copy_url",
+          "url": "https://linear.app/acme/project/checkout-redesign-5f2a9c1e7b3d",
+          "what": "Checkout redesign"
+        },
+        "icon": "link",
+        "subtitle": "…heckout-redesign-5f2a9c1e7b3d",
+        "title": "Checkout redesign"
+      },
+      "copy:repo": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "copy_url",
+          "url": "https://github.com/acme/storefront/tree/MOSS-441",
+          "what": "acme/storefront"
+        },
+        "icon": "link",
+        "subtitle": "…/storefront/tree/MOSS-441",
+        "title": "acme/storefront"
+      },
+      "done:cleanup": {
+        "action": {
+          "mutates": true,
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "two_step": true,
+          "type": "wt_cleanup"
+        },
+        "detail": "1",
+        "icon": "terminal",
+        "subtitle": "remove their worktrees, branc…",
+        "title": "Clean up merged"
+      },
+      "file:/demo/Dev/storefront/.worktrees/MOSS-441/src/checkout/SavedCards.tsx": {
+        "action": {
+          "confirm": {
+            "subtitle": "on the phone, or in a pane in MOSS-441",
+            "title": "Open SavedCards.tsx?"
+          },
+          "kind": "changed",
+          "mutates": true,
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/src/checkout/SavedCards.tsx",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_file"
+        },
+        "icon": "code",
+        "subtitle": "src/checkout",
+        "title": "SavedCards.tsx"
+      },
+      "issue:MOSS-441": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://linear.app/acme/issue/MOSS-441/saved-cards-list"
+        },
+        "detail": "Rev",
+        "icon": "tag",
+        "subtitle": "this tab",
+        "title": "MOSS-441 Saved cards li…"
+      },
+      "link:project": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://linear.app/acme/project/checkout-redesign-5f2a9c1e7b3d"
+        },
+        "detail": "42%",
+        "icon": "tag",
+        "subtitle": "Linear project",
+        "title": "Checkout redesign"
+      },
+      "link:repo": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://github.com/acme/storefront/tree/MOSS-441"
+        },
+        "icon": "code",
+        "subtitle": "GitHub repo",
+        "title": "acme/storefront"
+      },
+      "md:/demo/Dev/storefront/.worktrees/MOSS-441/CONTRIBUTING.md": {
+        "action": {
+          "confirm": {
+            "subtitle": "in a pane in MOSS-441, or the phone's viewer",
+            "title": "View CONTRIBUTING.md?"
+          },
+          "mutates": true,
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/CONTRIBUTING.md",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "view_md"
+        },
+        "detail": "30d",
+        "icon": "document",
+        "subtitle": "MOSS-441",
+        "title": "CONTRIBUTING"
+      },
+      "md:/demo/Dev/storefront/.worktrees/MOSS-441/README.md": {
+        "action": {
+          "confirm": {
+            "subtitle": "in a pane in MOSS-441, or the phone's viewer",
+            "title": "View README.md?"
+          },
+          "mutates": true,
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/README.md",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "view_md"
+        },
+        "detail": "30d",
+        "icon": "document",
+        "subtitle": "MOSS-441",
+        "title": "README"
+      },
+      "md:/demo/Dev/storefront/.worktrees/MOSS-441/docs/checkout-flow.md": {
+        "action": {
+          "confirm": {
+            "subtitle": "in a pane in MOSS-441, or the phone's viewer",
+            "title": "View checkout-flow.md?"
+          },
+          "mutates": true,
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/docs/checkout-flow.md",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "view_md"
+        },
+        "detail": "12d",
+        "icon": "document",
+        "subtitle": "docs",
+        "title": "checkout-flow"
+      },
+      "md:/demo/Dev/storefront/.worktrees/MOSS-441/docs/plans/checkout-redesign.md": {
+        "action": {
+          "confirm": {
+            "subtitle": "in a pane in MOSS-441, or the phone's viewer",
+            "title": "View checkout-redesign.md?"
+          },
+          "mutates": true,
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/docs/plans/checkout-redesign.md",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "view_md"
+        },
+        "detail": "6d",
+        "icon": "document",
+        "subtitle": "docs/plans",
+        "title": "checkout-redesign"
+      },
+      "menu:copy": {
+        "action": {
+          "type": "view",
+          "view": "copy"
+        },
+        "detail": "4",
+        "icon": "link",
+        "title": "Copy…"
+      },
+      "menu:docs": {
+        "action": {
+          "type": "view",
+          "view": "docs"
+        },
+        "detail": "3",
+        "icon": "clock",
+        "title": "Older docs…"
+      },
+      "menu:done": {
+        "action": {
+          "type": "view",
+          "view": "done"
+        },
+        "detail": "1",
+        "icon": "clock",
+        "subtitle": "MOSS-433 #900 · Order summary",
+        "title": "Done…"
+      },
+      "menu:files": {
+        "action": {
+          "type": "view",
+          "view": "files"
+        },
+        "detail": "1",
+        "icon": "code",
+        "title": "Files…"
+      },
+      "menu:issues": {
+        "action": {
+          "type": "view",
+          "view": "issues"
+        },
+        "detail": "3 · 2 to start",
+        "icon": "tag",
+        "title": "Issues…"
+      },
+      "menu:links": {
+        "action": {
+          "type": "view",
+          "view": "links"
+        },
+        "detail": "2",
+        "icon": "globe",
+        "title": "Links…"
+      },
+      "menu:pr": {
+        "action": {
+          "type": "view",
+          "view": "pr"
+        },
+        "detail": "ready",
+        "icon": "link",
+        "title": "PR #915…"
+      },
+      "menu:worktrees": {
+        "action": {
+          "type": "view",
+          "view": "worktrees"
+        },
+        "detail": "4 · 1 failing",
+        "icon": "branch",
+        "title": "Worktrees…"
+      },
+      "nav:back": {
+        "action": {
+          "type": "back",
+          "view": "menu"
+        },
+        "icon": "terminal",
+        "subtitle": "back · ..",
+        "title": "MOSS-441"
+      },
+      "nav:back:files": {
+        "action": {
+          "type": "back",
+          "view": "files"
+        },
+        "icon": "terminal",
+        "subtitle": "back · ..",
+        "title": "MOSS-441"
+      },
+      "nav:back:worktrees": {
+        "action": {
+          "type": "back",
+          "view": "worktrees"
+        },
+        "icon": "terminal",
+        "subtitle": "back · ..",
+        "title": "MOSS-441"
+      },
+      "nav:pick-tab": {
+        "action": {
+          "type": "view",
+          "view": "tabs"
+        },
+        "detail": "5",
+        "icon": "terminal",
+        "title": "Other tab…"
+      },
+      "pr:acme/storefront#904": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://github.com/acme/storefront/pull/904"
+        },
+        "detail": "draft",
+        "icon": "link",
+        "subtitle": "checkout-redesign",
+        "title": "#904 Checkout redesign"
+      },
+      "pr:acme/storefront#912": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://github.com/acme/storefront/pull/912"
+        },
+        "detail": "✕",
+        "icon": "link",
+        "subtitle": "MOSS-438",
+        "title": "#912 Card form validati…"
+      },
+      "pr:acme/storefront#915": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://github.com/acme/storefront/pull/915"
+        },
+        "detail": "ready",
+        "icon": "link",
+        "subtitle": "approved",
+        "title": "#915 Saved cards list"
+      },
+      "pr:acme/storefront#919": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://github.com/acme/storefront/pull/919"
+        },
+        "icon": "link",
+        "subtitle": "yours",
+        "title": "#919 Bump Vite to 6"
+      },
+      "pr:acme/storefront#920": {
+        "action": {
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "open_url",
+          "url": "https://github.com/acme/storefront/pull/920"
+        },
+        "detail": "rev",
+        "icon": "link",
+        "subtitle": "maya-k",
+        "title": "#920 Retry webhooks on…"
+      },
+      "start:MOSS-450": {
+        "action": {
+          "choice": "MOSS-450",
+          "confirm": {
+            "subtitle": "creates a worktree in storefront",
+            "title": "Start MOSS-450?"
+          },
+          "mutates": true,
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_create"
+        },
+        "detail": "Todo",
+        "icon": "plus",
+        "subtitle": "to start",
+        "title": "MOSS-450 Promo code fie…"
+      },
+      "start:MOSS-452": {
+        "action": {
+          "choice": "MOSS-452",
+          "confirm": {
+            "subtitle": "creates a worktree in storefront",
+            "title": "Start MOSS-452?"
+          },
+          "mutates": true,
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_create"
+        },
+        "detail": "Todo",
+        "icon": "plus",
+        "subtitle": "to start",
+        "title": "MOSS-452 Empty cart sta…"
+      },
+      "tab:window:w1": {
+        "action": {
+          "block_id": "block:b1",
+          "session_id": "session:s1",
+          "type": "target_tab",
+          "window_id": "window:w1"
+        },
+        "icon": "terminal",
+        "subtitle": "storefront",
+        "title": "MOSS-438"
+      },
+      "tab:window:w2": {
+        "action": {
+          "block_id": "block:b2",
+          "session_id": "session:s1",
+          "type": "target_tab",
+          "window_id": "window:w2"
+        },
+        "detail": "now",
+        "icon": "terminal",
+        "subtitle": "storefront",
+        "title": "MOSS-441"
+      },
+      "tab:window:w3": {
+        "action": {
+          "block_id": "block:b3",
+          "session_id": "session:s1",
+          "type": "target_tab",
+          "window_id": "window:w3"
+        },
+        "icon": "terminal",
+        "subtitle": "storefront",
+        "title": "checkout-redesign"
+      },
+      "tab:window:w4": {
+        "action": {
+          "block_id": "block:b4",
+          "session_id": "session:s2",
+          "type": "target_tab",
+          "window_id": "window:w4"
+        },
+        "icon": "terminal",
+        "subtitle": "notes",
+        "title": "~"
+      },
+      "tab:window:w5": {
+        "action": {
+          "block_id": "block:b5",
+          "session_id": "session:s1",
+          "type": "target_tab",
+          "window_id": "window:w5"
+        },
+        "icon": "terminal",
+        "title": "storefront"
+      },
+      "wt:/demo/Dev/storefront": {
+        "action": {
+          "confirm": {
+            "subtitle": "switches to its tab in storefront",
+            "title": "Go to storefront?"
+          },
+          "label": "storefront",
+          "mutates": true,
+          "names": [
+            "storefront",
+            "master"
+          ],
+          "path": "/demo/Dev/storefront",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_open"
+        },
+        "icon": "branch",
+        "subtitle": "main checkout",
+        "title": "storefront"
+      },
+      "wt:/demo/Dev/storefront/.worktrees/MOSS-433": {
+        "action": {
+          "confirm": {
+            "subtitle": "opens a tab in storefront",
+            "title": "Open tab MOSS-433?"
+          },
+          "label": "MOSS-433",
+          "mutates": true,
+          "names": [
+            "MOSS-433"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-433",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_open"
+        },
+        "detail": "done",
+        "icon": "clock",
+        "subtitle": "#900 · Order summary",
+        "title": "MOSS-433"
+      },
+      "wt:/demo/Dev/storefront/.worktrees/MOSS-438": {
+        "action": {
+          "confirm": {
+            "subtitle": "switches to its tab in storefront",
+            "title": "Go to MOSS-438?"
+          },
+          "label": "MOSS-438",
+          "mutates": true,
+          "names": [
+            "MOSS-438"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-438",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_open"
+        },
+        "detail": "✕",
+        "icon": "branch",
+        "subtitle": "#912 · Card form validation",
+        "title": "MOSS-438"
+      },
+      "wt:/demo/Dev/storefront/.worktrees/MOSS-445": {
+        "action": {
+          "confirm": {
+            "subtitle": "opens a tab in storefront",
+            "title": "Open tab MOSS-445?"
+          },
+          "label": "MOSS-445",
+          "mutates": true,
+          "names": [
+            "MOSS-445"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-445",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_open"
+        },
+        "detail": "±3",
+        "icon": "branch",
+        "subtitle": "Address autocomplete",
+        "title": "MOSS-445"
+      },
+      "wt:/demo/Dev/storefront/.worktrees/checkout-redesign": {
+        "action": {
+          "confirm": {
+            "subtitle": "switches to its tab in storefront",
+            "title": "Go to checkout-redesign?"
+          },
+          "label": "checkout-redesign",
+          "mutates": true,
+          "names": [
+            "checkout-redesign",
+            "flight/checkout-redesign"
+          ],
+          "path": "/demo/Dev/storefront/.worktrees/checkout-redesign",
+          "repo_root": "/demo/Dev/storefront",
+          "target": {
+            "block_id": "block:b2",
+            "branch": "MOSS-441",
+            "label": "MOSS-441",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "session_id": "session:s1",
+            "window_id": "window:w2"
+          },
+          "type": "wt_open"
+        },
+        "detail": "◌",
+        "icon": "branch",
+        "subtitle": "#904 · flight/checkout-redesi…",
+        "title": "checkout-redesign"
+      }
+    },
+    "target": {
+      "block_id": "block:b2",
+      "branch": "MOSS-441",
+      "cwd": "/demo/Dev/storefront/.worktrees/MOSS-441",
+      "label": "MOSS-441 · #915 ✓ approved",
+      "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+      "repo_root": "/demo/Dev/storefront",
+      "session_id": "session:s1",
+      "short": "MOSS-441",
+      "window_id": "window:w2"
+    },
+    "v": 1,
+    "views": {
+      "copy": {
+        "confirm": "Copy",
+        "placeholder": "Filter links",
+        "rows": [
+          "copy:pr",
+          "copy:issue",
+          "copy:project",
+          "copy:repo",
+          "nav:back"
+        ],
+        "title": "Copy · MOSS-441"
+      },
+      "docs": {
+        "confirm": "Open",
+        "placeholder": "Filter docs",
+        "rows": [
+          "md:/demo/Dev/storefront/.worktrees/MOSS-441/docs/plans/checkout-redesign.md",
+          "md:/demo/Dev/storefront/.worktrees/MOSS-441/docs/checkout-flow.md",
+          "md:/demo/Dev/storefront/.worktrees/MOSS-441/CONTRIBUTING.md",
+          "nav:back:files"
+        ],
+        "title": "Older docs · MOSS-441"
+      },
+      "done": {
+        "confirm": "Go",
+        "placeholder": "Filter done worktrees",
+        "rows": [
+          "wt:/demo/Dev/storefront/.worktrees/MOSS-433",
+          "done:cleanup",
+          "nav:back:worktrees"
+        ],
+        "title": "Done · MOSS-441"
+      },
+      "files": {
+        "confirm": "Open",
+        "placeholder": "Filter files",
+        "rows": [
+          "file:/demo/Dev/storefront/.worktrees/MOSS-441/src/checkout/SavedCards.tsx",
+          "md:/demo/Dev/storefront/.worktrees/MOSS-441/README.md",
+          "menu:docs",
+          "nav:back"
+        ],
+        "title": "Files · MOSS-441"
+      },
+      "issues": {
+        "confirm": "Go",
+        "placeholder": "Filter issues",
+        "rows": [
+          "start:MOSS-450",
+          "start:MOSS-452",
+          "issue:MOSS-441",
+          "nav:back"
+        ],
+        "title": "Issues · MOSS-441"
+      },
+      "links": {
+        "confirm": "Open",
+        "placeholder": "Filter links",
+        "rows": [
+          "link:project",
+          "link:repo",
+          "nav:back"
+        ],
+        "title": "Links · MOSS-441"
+      },
+      "menu": {
+        "confirm": "Go",
+        "placeholder": "Category, or find or ask",
+        "rows": [
+          "menu:worktrees",
+          "menu:files",
+          "menu:pr",
+          "menu:issues",
+          "menu:links",
+          "menu:copy",
+          "nav:pick-tab"
+        ],
+        "title": "MOSS-441"
+      },
+      "pr": {
+        "confirm": "Open",
+        "placeholder": "Filter checks and PRs",
+        "rows": [
+          "pr:acme/storefront#915",
+          "checks:acme/storefront#915",
+          "pr:acme/storefront#920",
+          "pr:acme/storefront#919",
+          "pr:acme/storefront#912",
+          "pr:acme/storefront#904",
+          "nav:back"
+        ],
+        "title": "PR #915 · MOSS-441"
+      },
+      "tabs": {
+        "confirm": "Pick",
+        "placeholder": "Filter tabs",
+        "rows": [
+          "tab:window:w1",
+          "tab:window:w2",
+          "tab:window:w3",
+          "tab:window:w5",
+          "tab:window:w4",
+          "nav:back"
+        ],
+        "title": "Other tab"
+      },
+      "worktrees": {
+        "confirm": "Go",
+        "placeholder": "Filter worktrees",
+        "rows": [
+          "wt:/demo/Dev/storefront/.worktrees/MOSS-438",
+          "wt:/demo/Dev/storefront/.worktrees/MOSS-445",
+          "wt:/demo/Dev/storefront/.worktrees/checkout-redesign",
+          "wt:/demo/Dev/storefront",
+          "checkout:acme/storefront#920",
+          "checkout:acme/storefront#919",
+          "menu:done",
+          "nav:back"
+        ],
+        "title": "Worktrees · MOSS-441"
+      }
+    }
+  },
+  "inputs": {
+    "home": "/demo",
+    "links": {
+      "device": "Alex’s iPhone",
+      "items": [
+        {
+          "detail": "✓ approved",
+          "icon": "link",
+          "id": "pr",
+          "subtitle": "Saved cards list",
+          "title": "PR #915",
+          "url": "https://github.com/acme/storefront/pull/915"
+        },
+        {
+          "detail": "In Review",
+          "icon": "tag",
+          "id": "linear",
+          "subtitle": "Saved cards list",
+          "title": "MOSS-441",
+          "url": "https://linear.app/acme/issue/MOSS-441/saved-cards-list"
+        },
+        {
+          "detail": "In Progress · 42%",
+          "icon": "tag",
+          "id": "project",
+          "subtitle": "Linear project",
+          "title": "Checkout redesign",
+          "url": "https://linear.app/acme/project/checkout-redesign-5f2a9c1e7b3d"
+        },
+        {
+          "icon": "code",
+          "id": "repo",
+          "subtitle": "MOSS-441",
+          "title": "acme/storefront",
+          "url": "https://github.com/acme/storefront/tree/MOSS-441"
+        }
+      ],
+      "loading": false,
+      "name": "MOSS-441",
+      "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+      "remote": true,
+      "root": "/demo/Dev/storefront/.worktrees/MOSS-441",
+      "status": {
+        "branch": "MOSS-441",
+        "branchNote": null,
+        "folder": "MOSS-441",
+        "git": {
+          "ahead": 0,
+          "behind": 0,
+          "dirty": 0,
+          "upstream": true
+        },
+        "issuePrs": [],
+        "linear": {
+          "assignee": "Sam",
+          "color": "#f2c94c",
+          "cycle": null,
+          "due": null,
+          "id": "MOSS-441",
+          "priority": 2,
+          "priorityLabel": "High",
+          "project": "Checkout redesign",
+          "projectProgress": 0.42,
+          "projectState": "In Progress",
+          "projectTarget": "2026-12-20",
+          "projectUrl": "https://linear.app/acme/project/checkout-redesign-5f2a9c1e7b3d",
+          "state": "In Review",
+          "title": "Saved cards list",
+          "type": "started",
+          "url": "https://linear.app/acme/issue/MOSS-441/saved-cards-list"
+        },
+        "linked": true,
+        "links": [],
+        "loading": false,
+        "name": "MOSS-441",
+        "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+        "pr": {
+          "base": "flight/checkout-redesign",
+          "decision": "APPROVED",
+          "head": "abc72e5c3c8a3d444cf9b045b41e15d475b556ab",
+          "isDraft": false,
+          "number": 915,
+          "repo": "acme/storefront",
+          "requested": 0,
+          "reviews": [],
+          "state": "OPEN",
+          "statusCheckRollup": [
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "lint",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "typecheck",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "unit (1/4)",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "unit (2/4)",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "unit (3/4)",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "unit (4/4)",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "e2e checkout",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "e2e cart",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "build",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "bundle size",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "storybook",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "a11y",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "licenses",
+              "status": "COMPLETED"
+            },
+            {
+              "__typename": "CheckRun",
+              "conclusion": "SUCCESS",
+              "name": "preview",
+              "status": "COMPLETED"
+            }
+          ],
+          "title": "Saved cards list",
+          "url": "https://github.com/acme/storefront/pull/915"
+        },
+        "preview": null,
+        "project": null,
+        "repo": {
+          "owner": "acme",
+          "repo": "storefront"
+        },
+        "root": "/demo/Dev/storefront/.worktrees/MOSS-441"
+      }
+    },
+    "list": {
+      "base": {
+        "branch": "MOSS-441",
+        "from": "recorded",
+        "label": "vs checkout-redesign",
+        "ref": "origin/flight/checkout-redesign"
+      },
+      "counts": {
+        "changed": 1,
+        "markdown": 4,
+        "screen": 0
+      },
+      "device": "Alex’s iPhone",
+      "editor": "Zed",
+      "items": [
+        {
+          "detail": "committed · +40",
+          "icon": "code",
+          "id": "changed:/demo/Dev/storefront/.worktrees/MOSS-441/src/checkout/SavedCards.tsx",
+          "kind": "changed",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/src/checkout/SavedCards.tsx",
+          "subtitle": "src/checkout",
+          "title": "SavedCards.tsx"
+        },
+        {
+          "detail": "6d ago",
+          "icon": "document",
+          "id": "md:/demo/Dev/storefront/.worktrees/MOSS-441/docs/plans/checkout-redesign.md",
+          "kind": "markdown",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/docs/plans/checkout-redesign.md",
+          "subtitle": "docs/plans",
+          "title": "checkout-redesign.md"
+        },
+        {
+          "detail": "12d ago",
+          "icon": "document",
+          "id": "md:/demo/Dev/storefront/.worktrees/MOSS-441/docs/checkout-flow.md",
+          "kind": "markdown",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/docs/checkout-flow.md",
+          "subtitle": "docs",
+          "title": "checkout-flow.md"
+        },
+        {
+          "detail": "30d ago",
+          "icon": "document",
+          "id": "md:/demo/Dev/storefront/.worktrees/MOSS-441/CONTRIBUTING.md",
+          "kind": "markdown",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/CONTRIBUTING.md",
+          "subtitle": "",
+          "title": "CONTRIBUTING.md"
+        },
+        {
+          "detail": "30d ago",
+          "icon": "document",
+          "id": "md:/demo/Dev/storefront/.worktrees/MOSS-441/README.md",
+          "kind": "markdown",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441/README.md",
+          "subtitle": "",
+          "title": "README.md"
+        }
+      ],
+      "name": "MOSS-441",
+      "remote": true,
+      "root": "/demo/Dev/storefront/.worktrees/MOSS-441"
+    },
+    "repos": [],
+    "status": {
+      "branch": "MOSS-441",
+      "branchNote": null,
+      "folder": "MOSS-441",
+      "git": {
+        "ahead": 0,
+        "behind": 0,
+        "dirty": 0,
+        "upstream": true
+      },
+      "issuePrs": [],
+      "linear": {
+        "assignee": "Sam",
+        "color": "#f2c94c",
+        "cycle": null,
+        "due": null,
+        "id": "MOSS-441",
+        "priority": 2,
+        "priorityLabel": "High",
+        "project": "Checkout redesign",
+        "projectProgress": 0.42,
+        "projectState": "In Progress",
+        "projectTarget": "2026-12-20",
+        "projectUrl": "https://linear.app/acme/project/checkout-redesign-5f2a9c1e7b3d",
+        "state": "In Review",
+        "title": "Saved cards list",
+        "type": "started",
+        "url": "https://linear.app/acme/issue/MOSS-441/saved-cards-list"
+      },
+      "linked": true,
+      "links": [],
+      "loading": false,
+      "name": "MOSS-441",
+      "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+      "pr": {
+        "base": "flight/checkout-redesign",
+        "decision": "APPROVED",
+        "head": "abc72e5c3c8a3d444cf9b045b41e15d475b556ab",
+        "isDraft": false,
+        "number": 915,
+        "repo": "acme/storefront",
+        "requested": 0,
+        "reviews": [],
+        "state": "OPEN",
+        "statusCheckRollup": [
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "lint",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "typecheck",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "unit (1/4)",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "unit (2/4)",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "unit (3/4)",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "unit (4/4)",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "e2e checkout",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "e2e cart",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "build",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "bundle size",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "storybook",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "a11y",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "licenses",
+            "status": "COMPLETED"
+          },
+          {
+            "__typename": "CheckRun",
+            "conclusion": "SUCCESS",
+            "name": "preview",
+            "status": "COMPLETED"
+          }
+        ],
+        "title": "Saved cards list",
+        "url": "https://github.com/acme/storefront/pull/915"
+      },
+      "preview": null,
+      "project": null,
+      "repo": {
+        "owner": "acme",
+        "repo": "storefront"
+      },
+      "root": "/demo/Dev/storefront/.worktrees/MOSS-441"
+    },
+    "suggest": {
+      "counts": {
+        "issue": 2,
+        "pr": 2,
+        "project": 2,
+        "worktree": 6
+      },
+      "device": "Alex’s iPhone",
+      "errors": [],
+      "github": true,
+      "items": [
+        {
+          "branch": "MOSS-438",
+          "detail": "In Progress · ✕ 2/14 · ±3",
+          "dirty": 3,
+          "exists": true,
+          "here": false,
+          "icon": "branch",
+          "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-438",
+          "issue": "MOSS-438",
+          "kind": "worktree",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-438",
+          "pr": {
+            "ci": {
+              "failed": 2,
+              "state": "failing",
+              "total": 14
+            },
+            "number": 912,
+            "state": "open"
+          },
+          "subtitle": "#912 · Card form validation",
+          "title": "MOSS-438"
+        },
+        {
+          "branch": "MOSS-445",
+          "detail": "In Progress · ±3",
+          "dirty": 3,
+          "exists": true,
+          "here": false,
+          "icon": "branch",
+          "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-445",
+          "issue": "MOSS-445",
+          "kind": "worktree",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-445",
+          "pr": null,
+          "subtitle": "Address autocomplete",
+          "title": "MOSS-445"
+        },
+        {
+          "branch": "MOSS-441",
+          "detail": "here · In Review · ✓",
+          "dirty": 0,
+          "exists": true,
+          "here": true,
+          "icon": "branch",
+          "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-441",
+          "issue": "MOSS-441",
+          "kind": "worktree",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+          "pr": {
+            "ci": {
+              "failed": 0,
+              "state": "passing",
+              "total": 14
+            },
+            "number": 915,
+            "state": "open"
+          },
+          "subtitle": "#915 · Saved cards list",
+          "title": "MOSS-441"
+        },
+        {
+          "branch": "flight/checkout-redesign",
+          "detail": "draft ◌",
+          "dirty": 0,
+          "exists": true,
+          "here": false,
+          "icon": "branch",
+          "id": "wt:/demo/Dev/storefront/.worktrees/checkout-redesign",
+          "issue": null,
+          "kind": "worktree",
+          "path": "/demo/Dev/storefront/.worktrees/checkout-redesign",
+          "pr": {
+            "ci": {
+              "failed": 0,
+              "state": "pending",
+              "total": 14
+            },
+            "number": 904,
+            "state": "draft"
+          },
+          "subtitle": "#904 · flight/checkout-redesign",
+          "title": "checkout-redesign"
+        },
+        {
+          "branch": "master",
+          "detail": "",
+          "dirty": 0,
+          "exists": true,
+          "here": false,
+          "icon": "folder",
+          "id": "wt:/demo/Dev/storefront",
+          "kind": "worktree",
+          "main": true,
+          "path": "/demo/Dev/storefront",
+          "subtitle": "main checkout · master",
+          "title": "storefront"
+        },
+        {
+          "branch": "MOSS-433",
+          "detail": "merged · clean up",
+          "dirty": 0,
+          "done": true,
+          "exists": true,
+          "here": false,
+          "icon": "branch",
+          "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-433",
+          "issue": "MOSS-433",
+          "kind": "worktree",
+          "path": "/demo/Dev/storefront/.worktrees/MOSS-433",
+          "pr": {
+            "ci": null,
+            "number": 900,
+            "state": "merged"
+          },
+          "subtitle": "#900 · Order summary",
+          "title": "MOSS-433"
+        },
+        {
+          "detail": "Todo",
+          "exists": false,
+          "icon": "tag",
+          "id": "issue:MOSS-450",
+          "kind": "issue",
+          "subtitle": "Promo code field",
+          "title": "MOSS-450",
+          "url": "https://linear.app/acme/issue/MOSS-450/promo-code-field"
+        },
+        {
+          "detail": "Todo",
+          "exists": false,
+          "icon": "tag",
+          "id": "issue:MOSS-452",
+          "kind": "issue",
+          "subtitle": "Empty cart state",
+          "title": "MOSS-452",
+          "url": "https://linear.app/acme/issue/MOSS-452/empty-cart-state"
+        },
+        {
+          "author": "maya-k",
+          "detail": "review · 5h",
+          "exists": false,
+          "headSha": "7bd603d8846d7b194781dc69d138f31c20c699b0",
+          "icon": "link",
+          "id": "pr:920",
+          "kind": "pr",
+          "number": 920,
+          "review": true,
+          "subtitle": "Retry webhooks on 5xx · @maya-k",
+          "title": "#920",
+          "url": "https://github.com/acme/storefront/pull/920"
+        },
+        {
+          "author": "sam-demo",
+          "detail": "1d",
+          "exists": false,
+          "headSha": "458369fa0edc82aa0d0fae91851fe9b2f39e3ef2",
+          "icon": "link",
+          "id": "pr:919",
+          "kind": "pr",
+          "number": 919,
+          "review": false,
+          "subtitle": "Bump Vite to 6",
+          "title": "#919",
+          "url": "https://github.com/acme/storefront/pull/919"
+        }
+      ],
+      "linear": true,
+      "loading": {
+        "issue": false,
+        "pr": false,
+        "project": false
+      },
+      "notes": {},
+      "projects": {
+        "count": 2,
+        "items": [
+          {
+            "detail": "5 worktrees · ends Sun",
+            "icon": "tag",
+            "id": "tab:proj:checkout-redesign",
+            "kind": "project",
+            "subtitle": "In Progress · 42%",
+            "title": "Checkout redesign"
+          },
+          {
+            "branch": "MOSS-438",
+            "detail": "In Progress · ✕ 2/14 · ±3",
+            "dirty": 3,
+            "exists": true,
+            "here": false,
+            "icon": "branch",
+            "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-438",
+            "issue": "MOSS-438",
+            "kind": "worktree",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-438",
+            "pr": {
+              "ci": {
+                "failed": 2,
+                "state": "failing",
+                "total": 14
+              },
+              "number": 912,
+              "state": "open"
+            },
+            "subtitle": "#912 · Card form validation",
+            "title": "MOSS-438"
+          },
+          {
+            "branch": "MOSS-445",
+            "detail": "In Progress · ±3",
+            "dirty": 3,
+            "exists": true,
+            "here": false,
+            "icon": "branch",
+            "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-445",
+            "issue": "MOSS-445",
+            "kind": "worktree",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-445",
+            "pr": null,
+            "subtitle": "Address autocomplete",
+            "title": "MOSS-445"
+          },
+          {
+            "branch": "MOSS-441",
+            "detail": "here · In Review · ✓",
+            "dirty": 0,
+            "exists": true,
+            "here": true,
+            "icon": "branch",
+            "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-441",
+            "issue": "MOSS-441",
+            "kind": "worktree",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+            "pr": {
+              "ci": {
+                "failed": 0,
+                "state": "passing",
+                "total": 14
+              },
+              "number": 915,
+              "state": "open"
+            },
+            "subtitle": "#915 · Saved cards list",
+            "title": "MOSS-441"
+          },
+          {
+            "branch": "flight/checkout-redesign",
+            "detail": "draft ◌",
+            "dirty": 0,
+            "exists": true,
+            "here": false,
+            "icon": "branch",
+            "id": "wt:/demo/Dev/storefront/.worktrees/checkout-redesign",
+            "issue": null,
+            "kind": "worktree",
+            "path": "/demo/Dev/storefront/.worktrees/checkout-redesign",
+            "pr": {
+              "ci": {
+                "failed": 0,
+                "state": "pending",
+                "total": 14
+              },
+              "number": 904,
+              "state": "draft"
+            },
+            "subtitle": "#904 · flight/checkout-redesign",
+            "title": "checkout-redesign"
+          },
+          {
+            "branch": "MOSS-433",
+            "detail": "merged · clean up",
+            "dirty": 0,
+            "done": true,
+            "exists": true,
+            "here": false,
+            "icon": "branch",
+            "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-433",
+            "issue": "MOSS-433",
+            "kind": "worktree",
+            "path": "/demo/Dev/storefront/.worktrees/MOSS-433",
+            "pr": {
+              "ci": null,
+              "number": 900,
+              "state": "merged"
+            },
+            "subtitle": "#900 · Order summary",
+            "title": "MOSS-433"
+          },
+          {
+            "detail": "Todo",
+            "exists": false,
+            "icon": "tag",
+            "id": "issue:MOSS-450",
+            "kind": "issue",
+            "subtitle": "Promo code field",
+            "title": "MOSS-450",
+            "url": "https://linear.app/acme/issue/MOSS-450/promo-code-field"
+          },
+          {
+            "detail": "1 issue",
+            "icon": "tag",
+            "id": "tab:proj:cart-polish",
+            "kind": "project",
+            "subtitle": "Planned · 10%",
+            "title": "Cart polish"
+          },
+          {
+            "detail": "Todo",
+            "exists": false,
+            "icon": "tag",
+            "id": "issue:MOSS-452",
+            "kind": "issue",
+            "subtitle": "Empty cart state",
+            "title": "MOSS-452",
+            "url": "https://linear.app/acme/issue/MOSS-452/empty-cart-state"
+          }
+        ],
+        "views": {
+          "cart-polish": {
+            "items": [
+              {
+                "detail": "Todo",
+                "exists": false,
+                "icon": "tag",
+                "id": "issue:MOSS-452",
+                "kind": "issue",
+                "subtitle": "Empty cart state",
+                "title": "MOSS-452",
+                "url": "https://linear.app/acme/issue/MOSS-452/empty-cart-state"
+              }
+            ],
+            "name": "Cart polish",
+            "title": "Cart polish · 1 issue",
+            "url": "https://linear.app/acme/project/cart-polish-9a8b7c6d5e4f",
+            "worktrees": []
+          },
+          "checkout-redesign": {
+            "items": [
+              {
+                "branch": "MOSS-438",
+                "detail": "In Progress · ✕ 2/14 · ±3",
+                "dirty": 3,
+                "exists": true,
+                "here": false,
+                "icon": "branch",
+                "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-438",
+                "issue": "MOSS-438",
+                "kind": "worktree",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-438",
+                "pr": {
+                  "ci": {
+                    "failed": 2,
+                    "state": "failing",
+                    "total": 14
+                  },
+                  "number": 912,
+                  "state": "open"
+                },
+                "subtitle": "#912 · Card form validation",
+                "title": "MOSS-438"
+              },
+              {
+                "branch": "MOSS-445",
+                "detail": "In Progress · ±3",
+                "dirty": 3,
+                "exists": true,
+                "here": false,
+                "icon": "branch",
+                "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-445",
+                "issue": "MOSS-445",
+                "kind": "worktree",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-445",
+                "pr": null,
+                "subtitle": "Address autocomplete",
+                "title": "MOSS-445"
+              },
+              {
+                "branch": "MOSS-441",
+                "detail": "here · In Review · ✓",
+                "dirty": 0,
+                "exists": true,
+                "here": true,
+                "icon": "branch",
+                "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-441",
+                "issue": "MOSS-441",
+                "kind": "worktree",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-441",
+                "pr": {
+                  "ci": {
+                    "failed": 0,
+                    "state": "passing",
+                    "total": 14
+                  },
+                  "number": 915,
+                  "state": "open"
+                },
+                "subtitle": "#915 · Saved cards list",
+                "title": "MOSS-441"
+              },
+              {
+                "branch": "flight/checkout-redesign",
+                "detail": "draft ◌",
+                "dirty": 0,
+                "exists": true,
+                "here": false,
+                "icon": "branch",
+                "id": "wt:/demo/Dev/storefront/.worktrees/checkout-redesign",
+                "issue": null,
+                "kind": "worktree",
+                "path": "/demo/Dev/storefront/.worktrees/checkout-redesign",
+                "pr": {
+                  "ci": {
+                    "failed": 0,
+                    "state": "pending",
+                    "total": 14
+                  },
+                  "number": 904,
+                  "state": "draft"
+                },
+                "subtitle": "#904 · flight/checkout-redesign",
+                "title": "checkout-redesign"
+              },
+              {
+                "branch": "MOSS-433",
+                "detail": "merged · clean up",
+                "dirty": 0,
+                "done": true,
+                "exists": true,
+                "here": false,
+                "icon": "branch",
+                "id": "wt:/demo/Dev/storefront/.worktrees/MOSS-433",
+                "issue": "MOSS-433",
+                "kind": "worktree",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-433",
+                "pr": {
+                  "ci": null,
+                  "number": 900,
+                  "state": "merged"
+                },
+                "subtitle": "#900 · Order summary",
+                "title": "MOSS-433"
+              },
+              {
+                "detail": "Todo",
+                "exists": false,
+                "icon": "tag",
+                "id": "issue:MOSS-450",
+                "kind": "issue",
+                "subtitle": "Promo code field",
+                "title": "MOSS-450",
+                "url": "https://linear.app/acme/issue/MOSS-450/promo-code-field"
+              }
+            ],
+            "name": "Checkout redesign",
+            "title": "Checkout redesign · 5 worktrees",
+            "url": "https://linear.app/acme/project/checkout-redesign-5f2a9c1e7b3d",
+            "worktrees": [
+              {
+                "label": "MOSS-438",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-438"
+              },
+              {
+                "label": "MOSS-445",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-445"
+              },
+              {
+                "label": "MOSS-441",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-441"
+              },
+              {
+                "label": "checkout-redesign",
+                "path": "/demo/Dev/storefront/.worktrees/checkout-redesign"
+              },
+              {
+                "done": true,
+                "label": "MOSS-433",
+                "path": "/demo/Dev/storefront/.worktrees/MOSS-433"
+              }
+            ]
+          }
+        }
+      },
+      "prs": [
+        {
+          "author": "maya-k",
+          "draft": false,
+          "head": "maya/webhook-retry",
+          "headSha": "7bd603d8846d7b194781dc69d138f31c20c699b0",
+          "mine": false,
+          "number": 920,
+          "review": true,
+          "title": "Retry webhooks on 5xx",
+          "url": "https://github.com/acme/storefront/pull/920"
+        },
+        {
+          "author": "sam-demo",
+          "draft": false,
+          "head": "deps/vite-6",
+          "headSha": "458369fa0edc82aa0d0fae91851fe9b2f39e3ef2",
+          "mine": true,
+          "number": 919,
+          "review": false,
+          "title": "Bump Vite to 6",
+          "url": "https://github.com/acme/storefront/pull/919"
+        },
+        {
+          "author": "sam-demo",
+          "draft": false,
+          "head": "MOSS-438",
+          "headSha": "ca8c74cdd2ae11de22219e3c5a9b152c353b00e5",
+          "mine": true,
+          "number": 912,
+          "review": false,
+          "title": "Card form validation",
+          "url": "https://github.com/acme/storefront/pull/912"
+        },
+        {
+          "author": "sam-demo",
+          "draft": false,
+          "head": "MOSS-441",
+          "headSha": "abc72e5c3c8a3d444cf9b045b41e15d475b556ab",
+          "mine": true,
+          "number": 915,
+          "review": false,
+          "title": "Saved cards list",
+          "url": "https://github.com/acme/storefront/pull/915"
+        },
+        {
+          "author": "sam-demo",
+          "draft": true,
+          "head": "flight/checkout-redesign",
+          "headSha": "1470cf24319a62ded648060f459e10dc7b2b9301",
+          "mine": true,
+          "number": 904,
+          "review": false,
+          "title": "Checkout redesign",
+          "url": "https://github.com/acme/storefront/pull/904"
+        }
+      ],
+      "remote": true,
+      "repo": {
+        "name": "storefront",
+        "root": "/demo/Dev/storefront",
+        "slug": "acme/storefront"
+      },
+      "stale": false,
+      "updating": false
+    }
+  },
+  "request": {
+    "client": {
+      "device": "Alex’s iPhone",
+      "id": "client:phone",
+      "remote": true
+    },
+    "ports": null,
+    "screen": "",
+    "tabs": [
+      {
+        "block_id": "block:b1",
+        "label": "MOSS-438 · #912 ✕ 2/14 · ↑1 ±3",
+        "session": "storefront",
+        "session_id": "session:s1",
+        "window_id": "window:w1"
+      },
+      {
+        "block_id": "block:b2",
+        "label": "MOSS-441 · #915 ✓ approved",
+        "session": "storefront",
+        "session_id": "session:s1",
+        "window_id": "window:w2"
+      },
+      {
+        "block_id": "block:b3",
+        "label": "checkout-redesign · #904 draft ◌ 6/14",
+        "session": "storefront",
+        "session_id": "session:s1",
+        "window_id": "window:w3"
+      },
+      {
+        "block_id": "block:b5",
+        "label": "storefront",
+        "session": "storefront",
+        "session_id": "session:s1",
+        "window_id": "window:w5"
+      },
+      {
+        "block_id": "block:b4",
+        "label": "~",
+        "session": "notes",
+        "session_id": "session:s2",
+        "window_id": "window:w4"
+      }
+    ],
+    "target": {
+      "block_id": "block:b2",
+      "cwd": "/demo/Dev/storefront/.worktrees/MOSS-441",
+      "label": "MOSS-441 · #915 ✓ approved",
+      "session_id": "session:s1",
+      "window_id": "window:w2"
+    },
+    "v": 1
+  }
+}

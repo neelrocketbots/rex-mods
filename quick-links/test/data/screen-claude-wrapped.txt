@@ -1,0 +1,30 @@
+⏺ Recorded the checkout flow for KITE-44 on the phone.
+
+  The video is on the PR now, and the plan says which
+  steps it covers.
+
+  Housekeeping:
+  - Upload: GitHub, 2.6 MB: https://github.com/user-atta
+    chments/assets/7c3e5a10-2f4b-4d8e-9a61-0b5c2d7e8f93
+  - Dev server: the one I started is stopped. Nothing
+    was committed.
+  - Scenario script: /private/tmp/claude-501/s/441730295
+    8871/scratchpad/scenario.mjs, if you want to
+    re-record once staging has the backend.
+  - Review: https://github.com/acme/storefront/pull/915#
+    pullrequestreview-3141592653 asked for a smaller
+    video; done.
+
+  #912's description is otherwise out of date. Its
+  Linear table still says #915 is "in review" and that
+  KITE-47 and KITE-44 aren't opened yet. Logs: https://s
+  torefront-preview.example.dev/checkout/summary?session
+  =7f3a9c2e41b8&step=payment&debug=1 I can refresh it if
+  you want.
+
+✻ Cogitated for 17m 46s
+
+──────────────────────────────────────────────────────────
+❯ yes refresh the table
+──────────────────────────────────────────────────────────
+  ⏵⏵ auto mode on (shift+tab to cycle)

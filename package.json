@@ -1,0 +1,9 @@
+{
+  "name": "rex-mods",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "cargo build --release --quiet && node --test --test-concurrency=1 '*/test/*.test.mjs'",
+    "check": "sh scripts/check.sh"
+  }
+}

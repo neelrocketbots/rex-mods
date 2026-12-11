@@ -1,0 +1,499 @@
+{
+ "repo": {
+  "root": "/Users/alex/Dev/storefront",
+  "name": "storefront"
+ },
+ "linear": true,
+ "items": [
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-44",
+   "kind": "worktree",
+   "title": "KITE-44",
+   "subtitle": "Slice 1 · storefront: Cart summary card",
+   "detail": "In Review · #962 ✓",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/KITE-44",
+   "here": false
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/checkout-redesign-cart-and-payment",
+   "kind": "worktree",
+   "title": "checkout-redesign-cart-and-payment",
+   "subtitle": "flight/checkout-redesign-cart-and-payment",
+   "detail": "#849 draft ✕ 1/15",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/checkout-redesign-cart-and-payment",
+   "here": false
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/search-spike",
+   "kind": "worktree",
+   "title": "search-spike",
+   "subtitle": "",
+   "detail": "no commits",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/search-spike",
+   "here": false
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/loyalty-points-and-rewards-improvements",
+   "kind": "worktree",
+   "title": "loyalty-points-and-rewards-improvements",
+   "subtitle": "flight/loyalty-points-rewards-improvements",
+   "detail": "#718 draft ✓",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/loyalty-points-and-rewards-improvements",
+   "here": false
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront",
+   "kind": "worktree",
+   "title": "storefront",
+   "subtitle": "main checkout · master",
+   "detail": "",
+   "icon": "folder",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront",
+   "here": false,
+   "main": true
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-47",
+   "kind": "worktree",
+   "title": "KITE-47",
+   "subtitle": "Slice 4 · storefront: payment step and order timeline",
+   "detail": "here · In Review · #961 merged · done · ±2",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/KITE-47",
+   "here": true,
+   "done": true
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-45",
+   "kind": "worktree",
+   "title": "KITE-45",
+   "subtitle": "Slice 2 · storefront: address form for guest checkout",
+   "detail": "In Review · #957 merged · done · clean up",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/KITE-45",
+   "here": false,
+   "done": true
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-43",
+   "kind": "worktree",
+   "title": "KITE-43",
+   "subtitle": "Foundation · storefront: cart store and totals",
+   "detail": "In Review · #948 merged · done · clean up",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/KITE-43",
+   "here": false,
+   "done": true
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/MOSS-444",
+   "kind": "worktree",
+   "title": "MOSS-444",
+   "subtitle": "Review upload validation clears attachments and reports generic errors [SHOP-3RJ]",
+   "detail": "Duplicate · done · clean up",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/MOSS-444",
+   "here": false,
+   "done": true
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/http-client-bump",
+   "kind": "worktree",
+   "title": "http-client-bump",
+   "subtitle": "other/checkout-redesign-http-client-4",
+   "detail": "#959 closed · done · clean up",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/http-client-bump",
+   "here": false,
+   "done": true
+  },
+  {
+   "id": "wt:/Users/alex/Dev/storefront/.worktrees/DUNE-360",
+   "kind": "worktree",
+   "title": "DUNE-360",
+   "subtitle": "Checkout: Guest Checkout as Payment Fallback",
+   "detail": "Accepted · done · clean up",
+   "icon": "branch",
+   "exists": true,
+   "path": "/Users/alex/Dev/storefront/.worktrees/DUNE-360",
+   "here": false,
+   "done": true
+  },
+  {
+   "id": "issue:REEF-1338",
+   "kind": "issue",
+   "title": "REEF-1338",
+   "subtitle": "Migrate useCartQuery callers to useOrderQuery and remove it",
+   "detail": "Todo",
+   "icon": "tag",
+   "exists": false
+  }
+ ],
+ "counts": {
+  "worktree": 11,
+  "issue": 1,
+  "pr": 0,
+  "project": 3
+ },
+ "projects": {
+  "items": [
+   {
+    "id": "tab:proj:checkout-redesign-cart-payment",
+    "kind": "project",
+    "title": "Checkout redesign: cart & payment",
+    "subtitle": "In Development · 24%",
+    "detail": "5 worktrees",
+    "icon": "tag"
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-44",
+    "kind": "worktree",
+    "title": "KITE-44",
+    "subtitle": "Slice 1 · storefront: Cart summary card",
+    "detail": "In Review · #962 ✓",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/KITE-44",
+    "here": false
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-47",
+    "kind": "worktree",
+    "title": "KITE-47",
+    "subtitle": "Slice 4 · storefront: payment step and order timeline",
+    "detail": "here · In Review · #961 merged · done · ±2",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/KITE-47",
+    "here": true,
+    "done": true
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-45",
+    "kind": "worktree",
+    "title": "KITE-45",
+    "subtitle": "Slice 2 · storefront: address form for guest checkout",
+    "detail": "In Review · #957 merged · done · clean up",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/KITE-45",
+    "here": false,
+    "done": true
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-43",
+    "kind": "worktree",
+    "title": "KITE-43",
+    "subtitle": "Foundation · storefront: cart store and totals",
+    "detail": "In Review · #948 merged · done · clean up",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/KITE-43",
+    "here": false,
+    "done": true
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/checkout-redesign-cart-and-payment",
+    "kind": "worktree",
+    "title": "checkout-redesign-cart-and-payment",
+    "subtitle": "flight/checkout-redesign-cart-and-payment",
+    "detail": "#849 draft ✕ 1/15",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/checkout-redesign-cart-and-payment",
+    "here": false
+   },
+   {
+    "id": "tab:proj:storefront-errors-cleanup",
+    "kind": "project",
+    "title": "Storefront errors cleanup",
+    "subtitle": "In QA · 100%",
+    "detail": "1 worktree",
+    "icon": "tag"
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/MOSS-444",
+    "kind": "worktree",
+    "title": "MOSS-444",
+    "subtitle": "Review upload validation clears attachments and reports generic errors [SHOP-3RJ]",
+    "detail": "Duplicate · done · clean up",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/MOSS-444",
+    "here": false,
+    "done": true
+   },
+   {
+    "id": "tab:proj:loyalty-points-rewards-improvements",
+    "kind": "project",
+    "title": "Loyalty Points & Rewards Improvements",
+    "subtitle": "In QA · 56%",
+    "detail": "1 worktree",
+    "icon": "tag"
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/loyalty-points-and-rewards-improvements",
+    "kind": "worktree",
+    "title": "loyalty-points-and-rewards-improvements",
+    "subtitle": "flight/loyalty-points-rewards-improvements",
+    "detail": "#718 draft ✓",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/loyalty-points-and-rewards-improvements",
+    "here": false
+   },
+   {
+    "id": "tab:proj:none",
+    "kind": "project",
+    "title": "No project",
+    "subtitle": "",
+    "detail": "3 worktrees",
+    "icon": "folder"
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/http-client-bump",
+    "kind": "worktree",
+    "title": "http-client-bump",
+    "subtitle": "other/checkout-redesign-http-client-4",
+    "detail": "#959 closed · done · clean up",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/http-client-bump",
+    "here": false,
+    "done": true
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/search-spike",
+    "kind": "worktree",
+    "title": "search-spike",
+    "subtitle": "",
+    "detail": "no commits",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/search-spike",
+    "here": false
+   },
+   {
+    "id": "wt:/Users/alex/Dev/storefront/.worktrees/DUNE-360",
+    "kind": "worktree",
+    "title": "DUNE-360",
+    "subtitle": "Checkout: Guest Checkout as Payment Fallback",
+    "detail": "Accepted · done · clean up",
+    "icon": "branch",
+    "exists": true,
+    "path": "/Users/alex/Dev/storefront/.worktrees/DUNE-360",
+    "here": false,
+    "done": true
+   }
+  ],
+  "views": {
+   "checkout-redesign-cart-payment": {
+    "name": "Checkout redesign: cart & payment",
+    "title": "Checkout redesign: cart & payment · 5 worktrees",
+    "url": "https://linear.app/acme/project/checkout-redesign-cart-and-payment-8285756e4f7c",
+    "worktrees": [
+     {
+      "label": "KITE-44",
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-44"
+     },
+     {
+      "label": "KITE-47",
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-47",
+      "done": true
+     },
+     {
+      "label": "KITE-45",
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-45",
+      "done": true
+     },
+     {
+      "label": "KITE-43",
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-43",
+      "done": true
+     },
+     {
+      "label": "checkout-redesign-cart-and-payment",
+      "path": "/Users/alex/Dev/storefront/.worktrees/checkout-redesign-cart-and-payment"
+     }
+    ],
+    "items": [
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-44",
+      "kind": "worktree",
+      "title": "KITE-44",
+      "subtitle": "Slice 1 · storefront: Cart summary card",
+      "detail": "In Review · #962 ✓",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-44",
+      "here": false
+     },
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-47",
+      "kind": "worktree",
+      "title": "KITE-47",
+      "subtitle": "Slice 4 · storefront: payment step and order timeline",
+      "detail": "here · In Review · #961 merged · done · ±2",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-47",
+      "here": true,
+      "done": true
+     },
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-45",
+      "kind": "worktree",
+      "title": "KITE-45",
+      "subtitle": "Slice 2 · storefront: address form for guest checkout",
+      "detail": "In Review · #957 merged · done · clean up",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-45",
+      "here": false,
+      "done": true
+     },
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/KITE-43",
+      "kind": "worktree",
+      "title": "KITE-43",
+      "subtitle": "Foundation · storefront: cart store and totals",
+      "detail": "In Review · #948 merged · done · clean up",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/KITE-43",
+      "here": false,
+      "done": true
+     },
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/checkout-redesign-cart-and-payment",
+      "kind": "worktree",
+      "title": "checkout-redesign-cart-and-payment",
+      "subtitle": "flight/checkout-redesign-cart-and-payment",
+      "detail": "#849 draft ✕ 1/15",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/checkout-redesign-cart-and-payment",
+      "here": false
+     }
+    ]
+   },
+   "storefront-errors-cleanup": {
+    "name": "Storefront errors cleanup",
+    "title": "Storefront errors cleanup · 1 worktree",
+    "url": "https://linear.app/acme/project/storefront-errors-cleanup-15654b3fda94",
+    "worktrees": [
+     {
+      "label": "MOSS-444",
+      "path": "/Users/alex/Dev/storefront/.worktrees/MOSS-444",
+      "done": true
+     }
+    ],
+    "items": [
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/MOSS-444",
+      "kind": "worktree",
+      "title": "MOSS-444",
+      "subtitle": "Review upload validation clears attachments and reports generic errors [SHOP-3RJ]",
+      "detail": "Duplicate · done · clean up",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/MOSS-444",
+      "here": false,
+      "done": true
+     }
+    ]
+   },
+   "loyalty-points-rewards-improvements": {
+    "name": "Loyalty Points & Rewards Improvements",
+    "title": "Loyalty Points & Rewards Improvements · 1 worktree",
+    "url": "https://linear.app/acme/project/loyalty-points-and-rewards-improvements-a17378e24490",
+    "worktrees": [
+     {
+      "label": "loyalty-points-and-rewards-improvements",
+      "path": "/Users/alex/Dev/storefront/.worktrees/loyalty-points-and-rewards-improvements"
+     }
+    ],
+    "items": [
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/loyalty-points-and-rewards-improvements",
+      "kind": "worktree",
+      "title": "loyalty-points-and-rewards-improvements",
+      "subtitle": "flight/loyalty-points-rewards-improvements",
+      "detail": "#718 draft ✓",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/loyalty-points-and-rewards-improvements",
+      "here": false
+     }
+    ]
+   },
+   "none": {
+    "name": "No project",
+    "title": "No project · 3 worktrees",
+    "url": null,
+    "worktrees": [],
+    "items": [
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/http-client-bump",
+      "kind": "worktree",
+      "title": "http-client-bump",
+      "subtitle": "other/checkout-redesign-http-client-4",
+      "detail": "#959 closed · done · clean up",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/http-client-bump",
+      "here": false,
+      "done": true
+     },
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/search-spike",
+      "kind": "worktree",
+      "title": "search-spike",
+      "subtitle": "",
+      "detail": "no commits",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/search-spike",
+      "here": false
+     },
+     {
+      "id": "wt:/Users/alex/Dev/storefront/.worktrees/DUNE-360",
+      "kind": "worktree",
+      "title": "DUNE-360",
+      "subtitle": "Checkout: Guest Checkout as Payment Fallback",
+      "detail": "Accepted · done · clean up",
+      "icon": "branch",
+      "exists": true,
+      "path": "/Users/alex/Dev/storefront/.worktrees/DUNE-360",
+      "here": false,
+      "done": true
+     }
+    ]
+   }
+  },
+  "count": 3
+ },
+ "errors": [],
+ "notes": {},
+ "loading": {
+  "issue": false,
+  "pr": false,
+  "project": false
+ },
+ "updating": true,
+ "stale": true
+}

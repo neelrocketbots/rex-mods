@@ -1,0 +1,10 @@
+rex-mods
+Copyright 2026 Neel Singh
+
+The code in worktree/src, quick-links/src and shared/src ports code from
+herdr-mods' issue-worktree, quick-links and linear-panel units
+(https://github.com/neelrocketbots/herdr-mods), by the same author under
+the same license.
+
+This repository is licensed under the Apache License, Version 2.0 (see
+LICENSE).

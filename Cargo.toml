@@ -1,0 +1,40 @@
+# The CLIs (wt, ql, rxo, work) and the code they share. One package: the
+# shared library (shared/src) and a binary per unit, each in its unit's folder.
+[package]
+name = "rex-mods"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[lib]
+name = "rexmods"
+path = "shared/src/lib.rs"
+
+[[bin]]
+name = "wt"
+path = "worktree/src/main.rs"
+
+[[bin]]
+name = "ql"
+path = "quick-links/src/main.rs"
+
+[[bin]]
+name = "rxo"
+path = "open/src/main.rs"
+
+[[bin]]
+name = "work"
+path = "work/src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+# Small, fast-starting binaries: one codegen unit, whole-program LTO, no
+# unwinding tables (a panic ends the process, as an uncaught error did).
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LuaLS/vscode-lua/master/setting/schema.json",
+  "runtime.version": "Lua 5.1",
+  "workspace.library": ["types"],
+  "workspace.checkThirdParty": false,
+  "workspace.ignoreDir": ["target", ".worktrees", "node_modules", "docs"],
+  "diagnostics.globals": ["rex"],
+  "diagnostics.neededFileStatus": {
+    "unused-local": "Any",
+    "unused-function": "Any",
+    "redefined-local": "Any"
+  },
+  "diagnostics.severity": {
+    "undefined-global": "Error",
+    "lowercase-global": "Error",
+    "undefined-field": "Error",
+    "inject-field": "Error",
+    "missing-parameter": "Error",
+    "redundant-parameter": "Error",
+    "param-type-mismatch": "Error",
+    "assign-type-mismatch": "Error",
+    "return-type-mismatch": "Error",
+    "missing-fields": "Error",
+    "missing-return": "Error",
+    "need-check-nil": "Warning",
+    "unused-local": "Warning",
+    "unused-function": "Warning",
+    "unused-vararg": "Warning",
+    "redefined-local": "Warning",
+    "unreachable-code": "Warning",
+    "duplicate-index": "Error",
+    "duplicate-set-field": "Error",
+    "undefined-doc-name": "Error",
+    "undefined-doc-param": "Error"
+  }
+}

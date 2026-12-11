@@ -1,0 +1,142 @@
+[
+ {
+  "number": 989,
+  "headRefName": "hotfix/opal-123-hotfix-small-product-editor-and-list-ui-bugs",
+  "baseRefName": "master",
+  "isCrossRepository": false,
+  "author": {
+   "login": "colleague",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 962,
+  "headRefName": "feature/checkout-redesign-cart-and-payment-slice-1-cart-summary-card",
+  "baseRefName": "feature/checkout-redesign-cart-and-payment-slice-4-payment-step",
+  "isCrossRepository": false,
+  "author": {
+   "login": "alex",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 961,
+  "headRefName": "feature/checkout-redesign-cart-and-payment-slice-4-payment-step",
+  "baseRefName": "feature/checkout-redesign-cart-and-payment-slice-2-address-form",
+  "isCrossRepository": false,
+  "author": {
+   "login": "alex",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 957,
+  "headRefName": "feature/checkout-redesign-cart-and-payment-slice-2-address-form",
+  "baseRefName": "feature/checkout-redesign-cart-and-payment-foundation-cart-store",
+  "isCrossRepository": false,
+  "author": {
+   "login": "alex",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 952,
+  "headRefName": "feature/fern-395-add-points-preview-to-the-rewards-summary-panel",
+  "baseRefName": "flight/product-reviews-phase-1",
+  "isCrossRepository": false,
+  "author": {
+   "login": "colleague",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 948,
+  "headRefName": "feature/checkout-redesign-cart-and-payment-foundation-cart-store",
+  "baseRefName": "flight/checkout-redesign-cart-and-payment",
+  "isCrossRepository": false,
+  "author": {
+   "login": "alex",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 938,
+  "headRefName": "chore/ui-flight-kit-release-v1-6-0-g139126d",
+  "baseRefName": "flight/kit-release-v1.6.0",
+  "isCrossRepository": false,
+  "author": {
+   "login": "app/github-actions",
+   "is_bot": true
+  }
+ },
+ {
+  "number": 898,
+  "headRefName": "dependabot/npm_and_yarn/ws-8.23.1",
+  "baseRefName": "master",
+  "isCrossRepository": false,
+  "author": {
+   "login": "app/dependabot",
+   "is_bot": true
+  }
+ },
+ {
+  "number": 871,
+  "headRefName": "master",
+  "baseRefName": "flight/product-reviews-phase-1",
+  "isCrossRepository": false,
+  "author": {
+   "login": "app/github-actions",
+   "is_bot": true
+  }
+ },
+ {
+  "number": 849,
+  "headRefName": "flight/checkout-redesign-cart-and-payment",
+  "baseRefName": "master",
+  "isCrossRepository": false,
+  "author": {
+   "login": "alex",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 845,
+  "headRefName": "flight/product-reviews-phase-1",
+  "baseRefName": "master",
+  "isCrossRepository": false,
+  "author": {
+   "login": "colleague",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 731,
+  "headRefName": "master",
+  "baseRefName": "flight/wishlist-multiple-lists",
+  "isCrossRepository": false,
+  "author": {
+   "login": "app/github-actions",
+   "is_bot": true
+  }
+ },
+ {
+  "number": 718,
+  "headRefName": "flight/loyalty-points-rewards-improvements",
+  "baseRefName": "master",
+  "isCrossRepository": false,
+  "author": {
+   "login": "colleague",
+   "is_bot": false
+  }
+ },
+ {
+  "number": 670,
+  "headRefName": "master",
+  "baseRefName": "flight/storefront-errors-cleanup",
+  "isCrossRepository": false,
+  "author": {
+   "login": "app/github-actions",
+   "is_bot": true
+  }
+ }
+]

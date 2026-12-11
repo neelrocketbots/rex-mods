@@ -1,0 +1,49 @@
+{
+ "clients": [
+  {
+   "client_id": "client:01a25ef6-ca09-7e8e-a6d4-d4d0194ccc0e",
+   "info": {
+    "kind": "app",
+    "platform": "macos",
+    "name": "Rex",
+    "version": "1.0.0",
+    "label": "Alex’s MacBook Pro"
+   },
+   "principal": {
+    "kind": "peer",
+    "transport": "unix",
+    "display": "uid 502",
+    "uid": 502,
+    "gid": 20,
+    "pid": 15937
+   },
+   "connected_at": "2026-12-10T15:59:21.609954+08:00",
+   "connection_state": "connected",
+   "session_ids": [
+    "session:01a25e51-9b68-731c-ba16-deb9bcecfa6f",
+    "session:01a25e52-04d5-7192-93ec-cd2b696f1cc0"
+   ]
+  },
+  {
+   "client_id": "client:01a25f10-77c1-7e2b-9a51-3f0e6ba6b62c",
+   "info": {
+    "kind": "app",
+    "platform": "ios",
+    "name": "Rex",
+    "version": "1.0.1",
+    "label": "Alex’s iPhone"
+   },
+   "principal": {
+    "kind": "peer",
+    "transport": "tailscale",
+    "display": "tailscale from alexs-iphone"
+   },
+   "connected_at": "2026-12-10T16:40:02.118204+08:00",
+   "connection_state": "connected",
+   "session_ids": [
+    "session:01a25e51-9b68-731c-ba16-deb9bcecfa6f",
+    "session:01a25e52-04d5-7192-93ec-cd2b696f1cc0"
+   ]
+  }
+ ]
+}

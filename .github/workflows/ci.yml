@@ -1,0 +1,30 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: sudo apt-get install -y shellcheck lua5.1
+      - run: sudo ln -sf "$(command -v luac5.1)" /usr/local/bin/luac
+      - name: Install lua-language-server 3.19.2
+        env:
+          LUALS_URL: https://github.com/LuaLS/lua-language-server/releases/download/3.19.2/lua-language-server-3.19.2-linux-x64.tar.gz
+          LUALS_SHA256: 93ad326b10f6c00911dd8c450fa098332dbd8f9f45d1052f5636a2d54479b947
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/luals.tar.gz" "$LUALS_URL"
+          echo "$LUALS_SHA256  $RUNNER_TEMP/luals.tar.gz" | sha256sum -c -
+          sudo mkdir -p /opt/lua-language-server
+          sudo tar -xzf "$RUNNER_TEMP/luals.tar.gz" -C /opt/lua-language-server
+          printf '#!/bin/sh\nexec /opt/lua-language-server/bin/lua-language-server "$@"\n' | sudo tee /usr/local/bin/lua-language-server >/dev/null
+          sudo chmod +x /usr/local/bin/lua-language-server
+          lua-language-server --version
+      - run: sh scripts/check.sh
