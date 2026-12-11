@@ -171,7 +171,7 @@ test("create a branch: fresh base, recorded, .env copied, .worktrees/ excluded; 
   const r = t.wt(["create", "fix-x", "--json"]);
   assert.equal(r.code, 0, r.stderr);
   const path = join(t.repo, ".worktrees", "fix-x");
-  assert.deepEqual({ ...r.out, guessedSetup: undefined }, { path, branch: "fix-x", base: "origin/master", created: true, startCommand: null,
+  assert.deepEqual({ ...r.out, guessedSetup: undefined }, { path, branch: "fix-x", base: "origin/master", created: true, tracks: false, startCommand: null,
     label: "fix-x", repo: { root: t.repo, name: "demo" }, guessedSetup: undefined });
   assert.equal(t.run("git config branch.fix-x.herdrBase", t.repo).trim(), "origin/master");
   assert.equal(readFileSync(join(path, ".env"), "utf8"), "SECRET=1\n");
@@ -183,6 +183,53 @@ test("create a branch: fresh base, recorded, .env copied, .worktrees/ excluded; 
   assert.equal(again.out.path, path);
   // From inside the worktree, the repo is still the main checkout.
   assert.equal(t.wt(["create", "fix-x", "--json"], path).out.path, path);
+});
+
+test("create a branch origin already has: it tracks origin's, not a new branch from the base", () => {
+  const t = setup();
+  const r = t.wt(["create", "flight/checkout-redesign", "--json"]);
+  assert.equal(r.code, 0, r.stderr);
+  assert.equal(r.out.created, true);
+  assert.equal(r.out.tracks, true);
+  assert.equal(r.out.path, join(t.repo, ".worktrees", "checkout-redesign"));
+  assert.equal(t.run("git rev-parse --abbrev-ref @{u}", r.out.path).trim(), "origin/flight/checkout-redesign");
+  assert.equal(t.run("git rev-parse HEAD", r.out.path).trim(), t.run("git rev-parse origin/flight/checkout-redesign", t.repo).trim());
+  // Its base (where the work lands) is still the repo's default.
+  assert.equal(r.out.base, "origin/master");
+  assert.equal(t.run("git config branch.flight/checkout-redesign.herdrBase", t.repo).trim(), "origin/master");
+});
+
+test("create a branch only origin has (no remote-tracking ref here yet): asked of origin, then tracked", () => {
+  const t = setup();
+  t.run("git branch flight/loyalty-points && git push -q origin flight/loyalty-points && git branch -D flight/loyalty-points && git update-ref -d refs/remotes/origin/flight/loyalty-points", t.repo);
+  assert.equal(t.run("git branch -r", t.repo).includes("loyalty-points"), false);
+  const r = t.wt(["create", "flight/loyalty-points", "--json"]);
+  assert.equal(r.code, 0, r.stderr);
+  assert.equal(r.out.tracks, true);
+  assert.equal(t.run("git rev-parse --abbrev-ref @{u}", r.out.path).trim(), "origin/flight/loyalty-points");
+});
+
+test("create a branch origin hasn't: a new local branch from the base, nothing pushed", () => {
+  const t = setup();
+  const r = t.wt(["create", "flight/cart-polish", "--json"]);
+  assert.equal(r.code, 0, r.stderr);
+  assert.equal(r.out.tracks, false);
+  assert.equal(r.out.base, "origin/master");
+  assert.equal(t.run("git rev-parse --abbrev-ref --symbolic-full-name @{u} 2>/dev/null || echo none", r.out.path).trim(), "none");
+  assert.equal(t.run("git ls-remote --heads origin flight/cart-polish", t.repo).trim(), "");
+});
+
+test("create --expect-tracking: refused (nothing created) when origin's branch isn't as the list said", () => {
+  const t = setup();
+  const a = t.wt(["create", "flight/cart-polish", "--expect-tracking", "yes", "--json"]);
+  assert.equal(a.code, 1);
+  assert.match(a.out.error, /origin/);
+  assert.equal(existsSync(join(t.repo, ".worktrees", "cart-polish")), false);
+  const b = t.wt(["create", "flight/checkout-redesign", "--expect-tracking", "no", "--json"]);
+  assert.equal(b.code, 1);
+  assert.equal(existsSync(join(t.repo, ".worktrees", "checkout-redesign")), false);
+  assert.equal(t.wt(["create", "flight/cart-polish", "--expect-tracking", "no", "--json"]).code, 0);
+  assert.equal(t.wt(["create", "flight/checkout-redesign", "--expect-tracking", "yes", "--json"]).code, 0);
 });
 
 test("create: a prefixed name lands in the last part's folder; bad names are refused", () => {

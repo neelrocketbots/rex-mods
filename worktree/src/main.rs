@@ -24,6 +24,7 @@ const HELP: &str = "wt: one git worktree per Linear issue, PR or branch (<repo>/
                                          remote: C is on another device (the phone): compact rows
   wt create <ISSUE|#PR|name> [--base B] [--env|--no-env] [--setup CMD|--no-setup] [--agent|--no-agent] [--open]
                 [--expect-head SHA]     a PR: only from this head (else nothing is created)
+                [--expect-tracking yes|no]  a branch: only while origin has it (yes) or hasn't (no)
   wt open <worktree> [--select]          its tab in the repo's Rex session (made when missing)
   wt list                                every worktree: changes, ahead/behind, PR + CI, Linear, merged
   wt sync <worktree> --rebase|--merge [--yes] [--keep-conflicts] [--base B]
@@ -48,7 +49,8 @@ Exit: 0 done, 1 error, 2 needs --yes.";
 
 const FLAGS: [&str; 15] =
     ["json", "yes", "open", "select", "rebase", "merge", "move", "keep-conflicts", "env", "no-env", "no-setup", "agent", "no-agent", "help", "clean-only"];
-const VALUED: [&str; 13] = ["repo", "cwd", "base", "setup", "lock", "wait", "plan", "budget", "client", "session", "block", "expect-head", "expect-base"];
+const VALUED: [&str; 14] =
+    ["repo", "cwd", "base", "setup", "lock", "wait", "plan", "budget", "client", "session", "block", "expect-head", "expect-base", "expect-tracking"];
 const AFTER_VALUED: [&str; 3] = ["env", "setup", "agent"];
 
 /// A flag: true (a bare flag) or its value.
@@ -362,6 +364,12 @@ fn main_(argv: &[String]) -> Res<Out> {
             let opts = create::CreateOpts {
                 base: a.get("base").map(String::from),
                 expect_head: a.get("expect-head").map(String::from),
+                expect_tracking: match a.get("expect-tracking") {
+                    None => None,
+                    Some("yes") => Some(true),
+                    Some("no") => Some(false),
+                    Some(_) => return Err(Error::wt("--expect-tracking takes yes or no")),
+                },
                 env: if a.on("no-env") {
                     Some(false)
                 } else if a.on("env") {

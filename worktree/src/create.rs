@@ -84,6 +84,20 @@ fn issue_project(id: &str) -> Option<String> {
     found.get(id).and_then(|v| s(v, "project")).filter(|p| !p.is_empty()).map(String::from)
 }
 
+fn local_branch(root: &str, branch: &str) -> bool {
+    git(&["rev-parse", "--verify", "--quiet", &format!("refs/heads/{branch}")], root, 5000).code == 0
+}
+
+/// Whether origin has the branch: its remote-tracking ref here, else
+/// origin's own answer (a push from elsewhere isn't fetched yet).
+fn origin_has(root: &str, branch: &str) -> bool {
+    if git(&["rev-parse", "--verify", "--quiet", &format!("refs/remotes/{REMOTE}/{branch}")], root, 5000).code == 0 {
+        return true;
+    }
+    let ls = git(&["ls-remote", "--heads", REMOTE, &format!("refs/heads/{branch}")], root, 20_000);
+    ls.code == 0 && !ls.stdout.trim().is_empty()
+}
+
 /// What creating input would do.
 struct Plan {
     kind: &'static str,
@@ -92,6 +106,8 @@ struct Plan {
     dir: String,
     base: Option<String>,
     pr: Option<Value>,
+    /// A branch origin has and this repo hasn't: the worktree tracks it.
+    tracks: bool,
     /// (path, label, branch) of the worktree already there.
     existing: Option<(String, String, Option<String>)>,
 }
@@ -104,6 +120,9 @@ pub struct CreateOpts {
     pub agent: Option<bool>,
     /// A PR's head as the asker saw it: refuse to create from any other.
     pub expect_head: Option<String>,
+    /// A branch as the asker saw origin: Some(true) it had it (the worktree
+    /// tracks it), Some(false) it didn't. Created only while that still holds.
+    pub expect_tracking: Option<bool>,
 }
 
 const BAD_NAME: &str = "Use letters, numbers, dot, dash or underscore; / separates a prefix (hotfix/REEF-140)";
@@ -125,6 +144,7 @@ fn plan_create(repo: &Repo, input: &str, opts: &CreateOpts) -> Res<Plan> {
                     dir: root.into(),
                     base: None,
                     pr: None,
+                    tracks: false,
                     existing: Some((root.into(), repo.name.clone(), b)),
                 });
             }
@@ -136,6 +156,7 @@ fn plan_create(repo: &Repo, input: &str, opts: &CreateOpts) -> Res<Plan> {
                 dir: w.path.clone(),
                 base: None,
                 pr: None,
+                tracks: false,
                 existing: Some((w.path.clone(), w.label.clone(), w.branch.clone())),
             });
         }
@@ -165,6 +186,7 @@ fn plan_create(repo: &Repo, input: &str, opts: &CreateOpts) -> Res<Plan> {
                 folder,
                 dir,
                 base: Some(base),
+                tracks: false,
                 existing: on.map(|w| (w.path.clone(), w.label.clone(), w.branch.clone())),
                 pr: Some(pr),
             });
@@ -196,7 +218,26 @@ fn plan_create(repo: &Repo, input: &str, opts: &CreateOpts) -> Res<Plan> {
         None if existing.is_some() => None,
         None => Some(default_base(root)),
     };
-    Ok(Plan { kind, branch: Some(branch), folder, dir, base, pr: None, existing: existing.map(|w| (w.path.clone(), w.label.clone(), w.branch.clone())) })
+    // A typed branch origin already has (and nothing here has): its work is
+    // the branch's, so the worktree tracks it instead of starting a new one.
+    let tracks = kind == "branch" && existing.is_none() && !local_branch(root, &branch) && origin_has(root, &branch);
+    if let Some(want) = opts.expect_tracking.filter(|w| *w != tracks && existing.is_none()) {
+        return Err(Error::wt(if want {
+            format!("origin has no {branch} any more; refresh and look again")
+        } else {
+            format!("origin has {branch} now (this list was made before); refresh and look again")
+        }));
+    }
+    Ok(Plan {
+        kind,
+        branch: Some(branch),
+        folder,
+        dir,
+        base,
+        pr: None,
+        tracks,
+        existing: existing.map(|w| (w.path.clone(), w.label.clone(), w.branch.clone())),
+    })
 }
 
 /// -> { path, branch, base, created, startCommand, label, repo, guessedSetup }.
@@ -205,7 +246,7 @@ pub fn create(repo: &Repo, input: &str, opts: &CreateOpts) -> Res<Value> {
     remember_repo(root, None);
     let mut p = plan_create(repo, input, opts)?;
     let out = |p: &Plan, created: bool| {
-        json!({ "path": p.dir, "branch": p.branch, "base": p.base, "created": created, "startCommand": null,
+        json!({ "path": p.dir, "branch": p.branch, "base": p.base, "created": created, "tracks": p.tracks && created, "startCommand": null,
             "label": folder_label(&p.dir, root), "repo": { "root": root, "name": repo.name } })
     };
     if let Some((path, label, branch)) = &p.existing {
@@ -230,7 +271,17 @@ pub fn create(repo: &Repo, input: &str, opts: &CreateOpts) -> Res<Value> {
     if p.kind == "pr" {
         add_pr_worktree(root, &p.dir, p.pr.as_ref().unwrap(), opts.expect_head.as_deref())?;
         record_base(root, &branch, p.base.as_deref().unwrap_or(""));
-    } else if git(&["rev-parse", "--verify", "--quiet", &format!("refs/heads/{branch}")], root, 5000).code == 0 {
+    } else if p.tracks {
+        // origin's branch, as it is now; its work lands where the repo's does.
+        let base = p.base.clone().unwrap_or_default();
+        fetch_base(root, &format!("{REMOTE}/{branch}"))?;
+        record_base(root, &branch, &base);
+        let add = git(&["worktree", "add", "--track", "-b", &branch, &p.dir, &format!("{REMOTE}/{branch}")], root, GIT_TIMEOUT);
+        if add.code != 0 {
+            forget_base(root, &branch);
+            return Err(fail(&add.stderr));
+        }
+    } else if local_branch(root, &branch) {
         // The branch is already here (not in a worktree): check it out as it is.
         let add = git(&["worktree", "add", &p.dir, &branch], root, GIT_TIMEOUT);
         if add.code != 0 {

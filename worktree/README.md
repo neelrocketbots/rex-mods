@@ -52,12 +52,17 @@ issue-worktree, so worktrees made by either look the same.
 | Issue `MOSS-438` | `MOSS-438` | `.worktrees/MOSS-438` | its Linear project's `origin/flight/<slug>` when origin has one, else `origin/master` |
 | PR `#712` | the PR's own branch, tracking origin's | last part of it | the PR's base |
 | `hotfix/REEF-140` | `hotfix/REEF-140` | `.worktrees/REEF-140` | `origin/master` |
+| `flight/cart-polish`, origin has it | that branch, tracking origin's (`tracks: true`) | `.worktrees/cart-polish` | `origin/master` (where its work lands) |
 
 `origin/master` is `origin/main` in a repo that has no master. The base is
 fetched first and recorded in `git config branch.<b>.herdrBase` (the key
 issue-worktree uses). `.worktrees/` goes in `.git/info/exclude` unless the
 repo ignores it. Untracked `.env*` files at the root are copied. An existing
-worktree is opened as it is.
+worktree is opened as it is. A typed branch that origin already has (a
+remote-tracking ref here, else origin's own answer) is checked out tracking
+it, never started new from the base; with none, it's a new local branch,
+never pushed. `--expect-tracking yes|no` creates only while origin still
+has it (yes) or hasn't (no), as the list showed.
 
 Then its tab opens: a tab whose terminal is already in that worktree is
 reused, in any session (yours may be called `dev`); else a new one, named
