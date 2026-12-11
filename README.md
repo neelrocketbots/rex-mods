@@ -27,7 +27,7 @@ nothing in it is hidden, and nothing else ever moves:
 | Worktrees… | one row per worktree (name, its issue or PR, CI or `±n`), the main checkout after them, a project's missing tabs, each review request to check out, and **Done…** (merged, closed and empty worktrees). In `~`: every known repo's |
 | Files… | uncommitted files, files on screen (`file:line`, opened at the line in your editor), docs the branch touched, the branch's other files by when they changed, the repo guides, and **Older docs…** |
 | PR #912… | the PR itself first (↩ opens it), then **the next step** when there is one, each failing run (↩ shows its log in a pane), Re-run failed, Checks, then the other PRs. In the main checkout, a branch without a PR and `~`: **PRs…** |
-| Issues… | one row per issue: ↩ creates its worktree, goes to it, or opens Linear |
+| Issues… | one row per Linear project first (yours: it holds one of your open issues, or has a worktree on its `flight/` branch; not finished ones): ↩ goes to its tab, opens the tab, or, with no worktree yet, asks once and creates `.worktrees/<project>` on `flight/<project>` (tracking origin's branch when origin has it, else a new local branch from the base; never pushed). Then one row per issue, naming its project: ↩ creates its worktree, goes to it, or opens Linear. Its detail counts both: `3 proj · 4 iss` |
 | Open in Zed | opens the folder at once (your editor's name). In `~`: **Open in Zed…** asks which repo or worktree |
 | Links… | the preview, issue, project, repo, dev servers and URLs on screen |
 | Copy… | the same links, the PR and the failing runs, as a copy |
