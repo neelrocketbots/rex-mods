@@ -68,6 +68,8 @@ the text:
 
 ![Typed "apple pay button": Start Claude, Ask Claude, Codex, Do and a new worktree, then back](docs/images/work-text.png)
 
+- **An issue ID** that isn't one of your open issues is looked up in Linear
+  (one request, 3 s at most), so its row shows the title and state.
 - **Run** runs the command in a new pane below this tab's terminal, after a
   confirm that shows it in full (a long one is shown editable). Nothing is
   typed into your terminal, because Rex can't tell whether its line already
@@ -193,7 +195,7 @@ read instead.
     "workspace": "your-linear-workspace",
     "githubOrgs": ["your-github-org"],          // only these repos get Linear
     "projectBranchPrefixes": ["flight/"],        // a branch naming a Linear project
-    "issueStates": ["unstarted", "started"]      // add "triage", "backlog" to see more
+    "issueStates": ["started", "unstarted"]      // default: every open state (also "triage", "backlog")
   },
   "editor": "zed",                               // or "cursor", "vscode", … or { "name", "command": [..., "{path}"] }
   "links": { "owner/repo": [{ "label": "Staging", "url": "https://…/{branch}", "pin": true }] }

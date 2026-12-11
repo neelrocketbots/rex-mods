@@ -9,7 +9,7 @@
 //
 // Settings (config.json, as herdr-mods.json):
 //   "linear": { "workspace": "acme", "githubOrgs": ["acme"], "projectBranchPrefixes": ["flight/"],
-//               "issueStates": ["unstarted", "started"] }   (Linear state types; add "triage", "backlog")
+//               "issueStates": ["started", "unstarted", "triage", "backlog"] }   (Linear state types; every open one unless set)
 //   "editor": "zed" | "cursor" | "vscode" | … | { "name", "app" } | { "name", "command": [..., "{path}"] }
 //   "links": { "owner/repo": [{ "label": "Staging", "url": "https://…/{branch}", "pin": true }] }
 use std::path::Path;
@@ -216,7 +216,7 @@ pub fn read_settings() -> Settings {
         };
         let mut issue_states = strings(l.get("issueStates"));
         if issue_states.is_empty() {
-            issue_states = vec!["unstarted".into(), "started".into()];
+            issue_states = vec!["started".into(), "unstarted".into(), "triage".into(), "backlog".into()];
         }
         return Settings {
             workspace,
@@ -232,7 +232,7 @@ pub fn read_settings() -> Settings {
         workspace: None,
         orgs: vec![],
         prefixes: vec!["flight/".into()],
-        issue_states: vec!["unstarted".into(), "started".into()],
+        issue_states: vec!["started".into(), "unstarted".into(), "triage".into(), "backlog".into()],
         editor: editor_of(None),
         links: json!({}),
         source: None,
@@ -431,7 +431,7 @@ pub(crate) mod tests {
         assert_eq!(s.workspace, None);
         assert!(s.orgs.is_empty());
         assert_eq!(s.prefixes, vec!["flight/"]);
-        assert_eq!(s.issue_states, vec!["unstarted", "started"]);
+        assert_eq!(s.issue_states, vec!["started", "unstarted", "triage", "backlog"]);
         assert_eq!(s.editor, editor_of(Some(&json!("zed"))));
         assert_eq!(s.links, json!({}));
         assert_eq!(s.source, None);

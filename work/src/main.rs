@@ -272,11 +272,22 @@ fn text_cmd(r: &Value) -> Value {
         let mut hit = ls.stdout.lines().filter(|l| *l == p || l.ends_with(&tail));
         hit.next().map(|l| format!("{dir}/{l}"))
     };
+    // One Linear request, cut short at 3 s: the pick still opens when Linear is slow.
+    // Only in a repo that gets Linear (settings linear.githubOrgs).
+    let owner = answer["repo"]["slug"].as_str().and_then(|s| s.split('/').next()).map(String::from);
+    let issue = |key: &str| -> Option<Value> {
+        if !rexmods::config::linear_for(&rexmods::config::read_settings(), owner.as_deref()) {
+            return None;
+        }
+        rexmods::sys::set_deadline(rexmods::sys::now_ms() + 3000);
+        rexmods::linear::issue_status(&[key.to_string()]).ok().and_then(|m| m.get(key).cloned()).filter(|v| !v.is_null())
+    };
     let env = text::Env {
         on_path: &on_path,
         resolve: &resolve,
         claude: on_path("claude") && agents::enabled("claude"),
         codex: on_path("codex") && agents::enabled("codex"),
+        issue: &issue,
     };
     text::build(&answer, r.get("text").and_then(Value::as_str).unwrap_or(""), r.get("from").and_then(Value::as_str).unwrap_or("menu"), &env)
 }

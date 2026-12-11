@@ -277,6 +277,9 @@ pub struct Env<'a> {
     /// claude and codex are on PATH and not switched off.
     pub claude: bool,
     pub codex: bool,
+    /// A Linear issue by its ID, asked when no row in hand is that issue
+    /// (None: not found, no key, or Linear didn't answer in time).
+    pub issue: &'a dyn Fn(&str) -> Option<Value>,
 }
 
 fn target_of(answer: &Value) -> Value {
@@ -310,6 +313,15 @@ pub fn build(answer: &Value, text: &str, from: &str, env: &Env) -> Value {
         }
     }
     let known = known_worktree(answer, text);
+    // A typed issue ID that no row stands for (not yours, or done): Linear is asked for it, so the row shows the issue.
+    let found: Option<Value> = if sh == Shape::Id && !text.starts_with('#') && !known && {
+        let key = format!(":{}", text.to_lowercase());
+        !ids.iter().any(|i| i.to_lowercase().ends_with(&key))
+    } {
+        (env.issue)(&text.to_uppercase())
+    } else {
+        None
+    };
     let mut add = |id: &str, title: &str, sub: &str, detail: &str, icon: &str, action: Value| {
         if rows_out.contains_key(id) {
             return;
@@ -368,7 +380,14 @@ pub fn build(answer: &Value, text: &str, from: &str, env: &Env) -> Value {
         let (url, sub, icon) = if n.chars().all(|c| c.is_ascii_digit()) {
             (format!("https://github.com/{}/pull/{n}", s(repo, "slug")?), "on GitHub", "link")
         } else {
-            (format!("{}/issue/{}", s(repo, "linear")?, text.to_uppercase()), "in Linear", "tag")
+            (
+                match found.as_ref().and_then(|f| s(f, "url")) {
+                    Some(u) => u.to_string(),
+                    None => format!("{}/issue/{}", s(repo, "linear")?, text.to_uppercase()),
+                },
+                "in Linear",
+                "tag",
+            )
         };
         Some((
             "w:open".into(),
@@ -449,7 +468,12 @@ pub fn build(answer: &Value, text: &str, from: &str, env: &Env) -> Value {
     let want_new = !known;
     let issue_new = || {
         if want_new && !text.starts_with('#') && is_id(text) {
-            new_row(&new_text(text), "a new worktree for the issue")
+            let mut r = new_row(&new_text(text), "a new worktree for the issue")?;
+            if let Some(f) = &found {
+                r.1 = format!("{} {}", r.1, s(f, "title").unwrap_or(""));
+                r.3 = rows::state_word(s(f, "state").unwrap_or(""));
+            }
+            Some(r)
         } else {
             None
         }

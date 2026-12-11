@@ -124,7 +124,7 @@ pub fn issues_view(req: &Value) -> Value {
         }
     }
     let words: Vec<String> = text.to_lowercase().split_whitespace().map(String::from).collect();
-    if let Ok(mine) = rexmods::linear::my_issues(&["unstarted".to_string(), "started".to_string()]) {
+    if let Ok(mine) = rexmods::linear::my_issues(&rexmods::config::read_settings().issue_states) {
         for it in mine
             .iter()
             .filter(|it| {

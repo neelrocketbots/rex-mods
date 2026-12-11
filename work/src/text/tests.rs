@@ -10,8 +10,11 @@ fn some_path(w: &str) -> bool {
 fn none(_: &str) -> Option<String> {
     None
 }
+fn no_issue(_: &str) -> Option<Value> {
+    None
+}
 fn env<'a>(on: &'a dyn Fn(&str) -> bool, resolve: &'a dyn Fn(&str) -> Option<String>) -> Env<'a> {
-    Env { on_path: on, resolve, claude: false, codex: false }
+    Env { on_path: on, resolve, claude: false, codex: false, issue: &no_issue }
 }
 fn pick(a: &Value, t: &str) -> Value {
     build(a, t, "menu", &env(&no_path, &none))
@@ -159,7 +162,7 @@ fn matches_fit_the_budget() {
 }
 
 fn with_agents<'a>(on: &'a dyn Fn(&str) -> bool, resolve: &'a dyn Fn(&str) -> Option<String>) -> Env<'a> {
-    Env { on_path: on, resolve, claude: true, codex: true }
+    Env { on_path: on, resolve, claude: true, codex: true, issue: &no_issue }
 }
 
 #[test]
@@ -179,4 +182,30 @@ fn agent_rows_follow_the_shape_and_hide_without_the_program() {
     let act = &ph["rows"]["w:start:claude"]["action"];
     assert_eq!((act["type"].as_str(), act["mutates"].as_bool()), (Some("claude_start"), Some(true)));
     assert!(!ids(&pick(&a, "apple pay button")).iter().any(|i| i.contains("claude")), "no claude on PATH: no rows");
+}
+
+#[test]
+fn a_typed_issue_id_with_no_row_shows_the_issue_from_linear() {
+    let a = answer_of(&load("worktree-mac"));
+    let found = |k: &str| {
+        (k == "REEF-77")
+            .then(|| json!({ "id": "REEF-77", "title": "Refund webhook retries", "url": "https://linear.app/acme/issue/REEF-77/refund", "state": "Triage" }))
+    };
+    let e = Env { on_path: &no_path, resolve: &none, claude: false, codex: false, issue: &found };
+    let p = build(&a, "reef-77", "menu", &e);
+    let new = &p["rows"]["w:new"];
+    assert_eq!(new["title"], "REEF-77 Refund webhook retries");
+    assert_eq!(new["detail"], "Triage");
+    assert_eq!(new["action"]["choice"], "REEF-77");
+    assert_eq!(p["rows"]["w:open"]["action"]["url"], "https://linear.app/acme/issue/REEF-77/refund");
+    // Not found: the rows as before, and a PR number never asks Linear.
+    let p = pick(&a, "REEF-78");
+    assert_eq!(p["rows"]["w:new"]["title"], "REEF-78");
+    let asked = std::cell::Cell::new(false);
+    let spy = |_: &str| -> Option<Value> {
+        asked.set(true);
+        None
+    };
+    build(&a, "#920", "menu", &Env { on_path: &no_path, resolve: &none, claude: false, codex: false, issue: &spy });
+    assert!(!asked.get());
 }

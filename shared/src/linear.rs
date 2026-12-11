@@ -252,7 +252,7 @@ pub fn project_status(slugs: &[String]) -> Result<Map<String, Value>, LinearErro
 }
 
 /// Your issues in the given Linear state types (settings linear.issueStates);
-/// default Todo/In Progress/In Review, not backlog, triage or duplicate.
+/// default every open one (started, unstarted, triage, backlog), never done or cancelled.
 pub fn my_issues(types: &[String]) -> Result<Vec<Value>, LinearError> {
     let q = format!(
         "query {{ viewer {{ assignedIssues(first: 100, orderBy: updatedAt,
