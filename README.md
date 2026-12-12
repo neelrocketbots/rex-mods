@@ -6,24 +6,17 @@ labels show where each piece of work stands (PR, CI, review, Linear and
 git) and get you to it, its links or its files, from the Mac or the Rex
 iPhone app.
 
-![Rex tab bar whose labels read "MOSS-438 · #912 ✕ 2/14 · ↑1 ±3", "MOSS-441 · #915 ✓ approved", "flight · #904 draft ◌ 6/14 · checkout redesign", "MOSS-445 · In Progress · ↑2 ±3" and "MOSS-433 · merged · clean up"](docs/images/tab-labels.png)
-
-<sub>Rendered from demo data by `scripts/screenshots.sh`.</sub>
-
 ## Keys
 
 | Key | What it does |
 | --- | --- |
 | ⌘E | **Work…** ([`work`](work)): one menu for this tab's work. Its rows never move. |
-| ⌘W | Rex's Close. For 14 days after installing it asks once first ("Worktrees and links are on ⌘E now"). |
-| ⌘R, ⌘L | Rex's own again (Refresh Sessions, and nothing). |
 
 **⌘E's menu** is categories only, in this order everywhere. A category with
 nothing in it is hidden, and nothing else ever moves:
 
 | Row | What's inside |
 | --- | --- |
-| Needs you… | **`~` only**, first, hidden when nothing is waiting: worktrees with failing CI, changes requested or approved and green (↩ goes to the tab), then **Merged…**: **All merged** and one row per worktree, each removed only after a confirm |
 | Worktrees… | one row per worktree (name, its issue or PR, CI or `±n`), the main checkout after them, a project's missing tabs, each review request to check out, and **Done…** (merged, closed and empty worktrees). In `~`: every known repo's |
 | Files… | uncommitted files, files on screen (`file:line`, opened at the line in your editor), docs the branch touched, the branch's other files by when they changed, the repo guides, and **Older docs…** |
 | PR #912… | the PR itself first (↩ opens it), then **the next step** when there is one, each failing run (↩ shows its log in a pane), Re-run failed, Checks, then the other PRs. In the main checkout, a branch without a PR and `~`: **PRs…** |
