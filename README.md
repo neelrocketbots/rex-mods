@@ -15,8 +15,8 @@ iPhone app.
 ## Install
 
 ```sh
-git clone https://github.com/neelrocketbots/rex-mods ~/Dev/rex-mods
-cd ~/Dev/rex-mods
+git clone https://github.com/neelrocketbots/rex-mods
+cd rex-mods
 sh install.sh                 # every unit
 sh install.sh worktree open   # or some
 sh install.sh --uninstall     # take it all out (or name units)
