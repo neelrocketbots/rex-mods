@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/neelrocketbots/rex-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/neelrocketbots/rex-mods/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/neelrocketbots/rex-mods)](https://github.com/neelrocketbots/rex-mods/releases)
-[![License](https://img.shields.io/github/license/neelrocketbots/rex-mods)](LICENSE)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
 Add-ons for [Rex](https://www.superlogical.com/rex), the terminal multiplexer,
 built around one git worktree per Linear issue. One key, ⌘E, and live tab
