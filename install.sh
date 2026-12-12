@@ -23,13 +23,9 @@
 #                ($REX_MODS_AGENTS, default ~/Library/LaunchAgents), logging to
 #                ~/Library/Logs/rex-mods ($REX_MODS_LOGS); it never starts a
 #                Rex server (rex --autostart=false; launchd retries every 30 s)
-#   work         ⌘E (rex/init.lines), and ⌘W guarded for 14 days: a cmd+w
-#                line with a fixed date (install day + 14) kept across
-#                re-installs; once it's past, the next install drops it and
-#                ⌘W is Rex's Close again. Installing it also drops the keys
+#   work         ⌘E (rex/init.lines). Installing it also drops the keys
 #                older versions bound (cmd+w, ctrl+cmd+w, cmd+l, cmd+r,
-#                shift+cmd+r), so Rex's own come back. Dates are local
-#                ($REX_MODS_TODAY: a fixed today, for tests).
+#                shift+cmd+r), so Rex's own come back.
 # --uninstall checks the config it would leave first; if that fails it
 # changes nothing.
 # shared/ is code the units use, not a unit.
@@ -180,18 +176,6 @@ drop_legacy() {
 	mv "$init.tmp" "$init"
 }
 
-# Today, local (YYYY-MM-DD).
-today=${REX_MODS_TODAY:-$(date +%Y-%m-%d)}
-# The ⌘W guard's last day: the one init.lua has (an earlier install's),
-# else today + 14 days.
-guard_until() {
-	old=$(sed -n 's/.*"close_guard", { \["until"\] = "\([0-9-]*\)" }.*-- rex-mods:work$/\1/p; s/^-- ⌘W guard ended \([0-9-]*\) -- rex-mods:work$/\1/p' "$init" 2>/dev/null | head -n1)
-	if [ -n "$old" ]; then echo "$old"; return; fi
-	date -j -v+14d -f %Y-%m-%d "$today" +%Y-%m-%d 2>/dev/null || date -d "$today +14 days" +%Y-%m-%d
-}
-# YYYYMMDD of a YYYY-MM-DD, to compare as numbers.
-day_num() { printf '%s' "$1" | tr -d -; }
-
 # rex config check, putting init.lua back as it was when that fails.
 check_config() {
 	[ -n "$rex" ] || { echo "rex isn't on PATH: run rex config reload once Rex is installed."; return; }
@@ -252,8 +236,6 @@ for unit in $units; do
 	src="$here/$unit"
 	b=$(bin_of "$unit")
 	if [ -n "$b" ] && [ ! -x "$target/$b" ]; then echo "$target/$b is missing (cargo build --release)" >&2; exit 1; fi
-	# The guard's date, read before this unit's old lines go.
-	[ "$unit" = work ] && until=$(guard_until)
 	# Re-install: take this unit's old lines out first, so changed lines replace
 	# them instead of piling up (add_line adds them back in order).
 	if [ -f "$init" ] && grep -q -- " -- rex-mods:$unit\$" "$init"; then
@@ -284,14 +266,7 @@ for unit in $units; do
 		if [ -f "$src/rex/init.lines" ]; then
 			while IFS= read -r line; do [ -n "$line" ] && add_line "$unit" "$line"; done < "$src/rex/init.lines"
 		fi
-		if [ "$unit" = work ]; then
-			drop_legacy
-			if [ "$(day_num "$today")" -lt "$(day_num "$until")" ]; then
-				add_line work "rex.bind(\"cmd+w\", \"close_guard\", { [\"until\"] = \"$until\" })"
-			else
-				add_line work "-- ⌘W guard ended $until"
-			fi
-		fi
+		[ "$unit" = work ] && drop_legacy
 	fi
 	[ -f "$src/rex/labels.lua" ] && labels_agent on "$src"
 	echo "installed $unit"

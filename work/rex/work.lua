@@ -6,8 +6,7 @@
 -- `work now` builds all of it, Mac and phone wording included; this file
 -- gathers the tab (IDs, screen, ports, the tabs to pick from), shows views,
 -- confirms when told to and hands each row's action, with the tab it was
--- made for, to `work act`. Also the ⌘W guard: for a while after install, ⌘W asks
--- once before Rex's Close.
+-- made for, to `work act`.
 --
 -- Loaded from ~/.config/rex/init.lua by the lines install.sh adds:
 --   package.path = "<rex-mods>/?.lua;" .. package.path
@@ -586,25 +585,7 @@ local function run(ctx, args)
   end
 end
 
--- ⌘W for a while after install (args.until, written by install.sh): one
--- row asks before Rex's Close; from that date on it's Close at once.
--- args.answer (tests): the person's answer.
----@param args? table<string, any>
-local function close_guard(_, args)
-  args = args or {}
-  local asked = false
-  local until_ = args["until"]
-  if type(until_) == "string" and os.date("%Y-%m-%d") < until_ then
-    asked = true
-    if not say("Close this pane?", { title = "Close this pane", subtitle = "Worktrees and links are on ⌘E now", icon = "terminal", confirm = "Close" }, args.answer) then
-      return { closed = false, asked = true }
-    end
-  end
-  rex.client.queue("client.close", {})
-  return { closed = true, asked = asked }
-end
-
--- install.sh binds the keys in init.lua (cmd+e, and cmd+w for the guard).
+-- install.sh binds the key in init.lua (cmd+e).
 -- opts.paths: this unit's paths.lua (a chunk loaded from init.lua has no
 -- file source to find it by).
 function M.setup(opts)
@@ -618,14 +599,6 @@ function M.setup(opts)
     category = "Git",
     args = { view = "string?", picks = "string?", confirm = "string?", refresh = "string?", cwd = "string?", remote = "string?" },
     run = run,
-  }
-  rex.action{
-    name = "close_guard",
-    title = "Close (asks first for a while)",
-    description = "Rex's Close, asking once first until the date install.sh wrote: ⌘W used to open worktrees",
-    category = "Window",
-    args = { ["until"] = "string?", answer = "string?" },
-    run = close_guard,
   }
 end
 

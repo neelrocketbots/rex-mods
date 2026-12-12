@@ -12,12 +12,6 @@ import { tmp, fake, isolatedEnv, ROOT, until, shellReady } from "../../shared/te
 const HERE = dirname(fileURLToPath(import.meta.url));
 const which = spawnSync("sh", ["-c", "command -v rex"], { encoding: "utf8" });
 const REX = which.status === 0 ? which.stdout.trim() : null;
-// The server runs in a zone far from UTC: the guard's dates are local.
-const GUARD_TZ = "Pacific/Kiritimati";
-const localDay = (n) => {
-  const today = new Intl.DateTimeFormat("en-CA", { timeZone: GUARD_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
-  return new Date(Date.parse(`${today}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
-};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const fixture = (name) => JSON.parse(readFileSync(join(HERE, "fixtures", `${name}.json`), "utf8"));
 
@@ -42,15 +36,15 @@ const ids = (view) => view.ids;
 before(async () => {
   if (!REX) return;
   d = tmp("work-rex-");
-  env = isolatedEnv(d, { FAKE_DIR: d, SHELL: "/bin/sh", TZ: GUARD_TZ });
+  env = isolatedEnv(d, { FAKE_DIR: d, SHELL: "/bin/sh" });
   const bin = fake(d, "work", `exec "${process.execPath}" "${join(HERE, "fake-work.mjs")}" "$@"`);
   sock = `unix://${d}/s.sock`;
   Object.assign(env, { REX_BIN: REX, REX_SERVER: sock });
   const pathsFile = join(d, "paths.lua");
   writeFileSync(pathsFile, `return { work = ${JSON.stringify(bin)}, rex = ${JSON.stringify(REX)}, path = ${JSON.stringify(env.PATH)} }\n`);
-  // As install.sh writes it: the require, the unit's init.lines and a guard line.
+  // As install.sh writes it: the require and the unit's init.lines.
   writeFileSync(join(d, "init.lua"), `package.path = ${JSON.stringify(ROOT + "/?.lua;")} .. package.path\nrequire("work.rex.work").setup{ paths = ${JSON.stringify(pathsFile)} }\n`
-    + readFileSync(join(ROOT, "work", "rex", "init.lines"), "utf8") + `rex.bind("cmd+w", "close_guard", { ["until"] = "2099-01-01" })\n`);
+    + readFileSync(join(ROOT, "work", "rex", "init.lines"), "utf8"));
   server = spawn(REX, ["server", "run", "--listen", sock, "--state-dir", join(d, "rex-state"), "--restore=false", "--config", join(d, "init.lua"), "--max-sessions", "8"], { env, stdio: "ignore" });
   for (let i = 0; i < 50 && rex(["ls"]).code !== 0; i++) await sleep(100);
   const s = rex(["new", "demo", "-c", d]).out;
@@ -59,13 +53,12 @@ before(async () => {
 });
 after(() => { server?.kill("SIGTERM"); });
 
-test("the config loads: ⌘E is Work…, ⌘W the guard; nothing else of Rex's moves", { skip: !REX }, () => {
+test("the config loads: ⌘E is Work…; nothing else of Rex's moves", { skip: !REX }, () => {
   const check = spawnSync(REX, ["config", "check", join(d, "init.lua")], { env, encoding: "utf8" });
   assert.equal(check.status, 0, check.stdout + check.stderr);
   const km = rex(["keymap"]).out;
   const keys = km.bindings.map((b) => `${b.keys.join(" ")}=${b.action}`);
-  assert.deepEqual(keys.sort(), ["cmd+e=work_open", "cmd+w=close_guard"]);
-  assert.deepEqual(km.bindings.find((b) => b.action === "close_guard").args, { until: "2099-01-01" });
+  assert.deepEqual(keys.sort(), ["cmd+e=work_open"]);
 });
 
 test("the request: this tab's IDs, folder, screen and every tab; the menu as work now ordered it", { skip: !REX }, async () => {
@@ -259,25 +252,4 @@ test("work now's error is the palette's error", { skip: !REX }, () => {
   const { r } = work({ error: "work now speaks v1" }, ["picks="]);
   assert.notEqual(r.code, 0);
   assert.match(r.stdout + r.stderr, /work now speaks v1/);
-});
-
-test("the ⌘W guard: before its date it asks (no keeps the pane), then Rex's Close; after it, Close at once", { skip: !REX }, () => {
-  const keep = rex(["do", "close_guard", "-s", sid, "-b", block, "until=2099-01-01", "answer=no"]);
-  assert.equal(keep.code, 0, keep.stdout + keep.stderr);
-  assert.deepEqual(keep.out, { closed: false, asked: true });
-  // Close is the app's own action, queued to the app that pressed ⌘W; a
-  // script has none, so Rex says it wasn't delivered.
-  const close = rex(["do", "close_guard", "-s", sid, "-b", block, "until=2099-01-01", "answer=yes"]);
-  assert.match(close.stderr, /client action was not delivered/);
-  assert.deepEqual(JSON.parse(close.stdout.slice(0, close.stdout.lastIndexOf("}") + 1)), { closed: true, asked: true });
-  const past = rex(["do", "close_guard", "-s", sid, "-b", block, "until=2020-01-01"]);
-  assert.match(past.stderr, /client action was not delivered/);
-  assert.deepEqual(JSON.parse(past.stdout.slice(0, past.stdout.lastIndexOf("}") + 1)), { closed: true, asked: false });
-});
-
-test("the ⌘W guard's last day is the server's local day: the day before asks, the day itself closes", { skip: !REX }, () => {
-  const before = rex(["do", "close_guard", "-s", sid, "-b", block, `until=${localDay(1)}`, "answer=no"]);
-  assert.deepEqual(before.out, { closed: false, asked: true }, before.stdout + before.stderr);
-  const on = rex(["do", "close_guard", "-s", sid, "-b", block, `until=${localDay(0)}`]);
-  assert.deepEqual(JSON.parse(on.stdout.slice(0, on.stdout.lastIndexOf("}") + 1)), { closed: true, asked: false });
 });
