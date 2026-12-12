@@ -11,7 +11,7 @@ import { join, dirname } from "node:path";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { build, cleanup } from "./screenshots/world.mjs";
-import { palette, tabs } from "./screenshots/render.mjs";
+import { palette, hero } from "./screenshots/render.mjs";
 import { fake } from "../shared/test/helpers.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -25,7 +25,8 @@ const shots = {};
 try {
   // Paths in the demo world read as if it lived in ~/Dev.
   const home = (x) => JSON.parse(JSON.stringify(x).replaceAll(w.root, "~/Dev/storefront"));
-  const last = (picks) => home(picks[picks.length - 1]);
+  // A busy machine misses ⌘E's 200 ms deadline and the title says so: not part of the picture.
+  const last = (picks) => { const p = home(picks[picks.length - 1]); return { ...p, title: String(p.title ?? "").replace(" · loading", "") }; };
   console.error("… palettes");
   // ⌘E: this worktree (Mac and phone), a submenu, the main checkout and ~.
   const tab = (name, cwd) => {
@@ -36,14 +37,19 @@ try {
   for (const p of ["claude", "codex"]) fake(w.d, p, "exit 0");
   const mainTab = tab("storefront", w.root), homeTab = tab("~", w.env.HOME);
   const menu = { limit: 11 }, phone = { limit: 8, phone: true };
-  shots["work"] = palette(last(await w.settle("work_open")), menu);
+  const workPick = last(await w.settle("work_open"));
+  shots["work"] = palette(workPick, menu);
   shots["work-pr"] = palette(last(await w.settle("work_open", ["menu:pr"])), { selected: 0 });
   shots["work-files"] = palette(last(await w.settle("work_open", ["menu:files"])), { selected: 0 });
   shots["work-text"] = palette(last(await w.settle("work_open", ["text:apple pay button"])), { selected: 0 });  shots["work-main"] = palette(last(await w.settle("work_open", [], [], mainTab)), menu);
   shots["work-home"] = palette(last(await w.settle("work_open", [], [], homeTab)), menu);
   shots["work-phone"] = palette(last(await w.settle("work_open", [], ["remote=yes"])), phone);
+  // The hero: the tabs' labels, a terminal behind, and ⌘E over it.
   const label = (k) => w.label(w.wts[k]);
-  shots["tab-labels"] = tabs(["MOSS-438", "MOSS-441", "checkout-redesign", "MOSS-445", "MOSS-433"].map(label));
+  const term = [["~/Dev/storefront/.worktrees/MOSS-438 ❯ pnpm test card-form", "p"], [""], [" FAIL  src/checkout/CardForm.test.tsx:42", "x"],
+    ["   expected \"Card number is too short\" to be in the document"], [" FAIL  src/checkout/validate.ts:18", "x"], [""], [" Tests  2 failed | 31 passed (33)"], [""],
+    ["~/Dev/storefront/.worktrees/MOSS-438 ❯ ", "p"]];
+  shots["hero"] = hero(["MOSS-438", "MOSS-441", "checkout-redesign", "MOSS-445", "MOSS-433"].map(label), term, workPick, menu);
 } finally {
   w.stop();
 }

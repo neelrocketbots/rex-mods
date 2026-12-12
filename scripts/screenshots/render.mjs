@@ -1,5 +1,6 @@
 // HTML for the screenshots: a palette (what rex.ui.pick was asked to show)
-// drawn the way Rex's Mac command palette looks, and a strip of tab labels.
+// drawn the way Rex's Mac command palette looks, and the hero: a Rex window
+// with labelled tabs and the palette over its terminal.
 
 // ◌ (CI running) is tiny in the system font: drawn in Menlo, which has it.
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c])
@@ -61,23 +62,33 @@ const PALETTE_CSS = `
 // pick: { title, placeholder, confirm, items: [{ icon, title, subtitle, detail }] };
 // selected: the highlighted row's index; limit: the rows shown (the rest
 // are below the fold); phone: the iPhone's narrow palette.
-export function palette(pick, { selected = 0, limit = Infinity, phone = false } = {}) {
+function panel(pick, { selected = 0, limit = Infinity, phone = false } = {}) {
   const rows = pick.items.slice(0, limit).map((it, i) => `<div class="row${i === selected ? " on" : ""}"><div class="ic">${icon(it.icon)}</div>
 <div class="text"><div class="t">${esc(it.title)}</div>${it.subtitle ? `<div class="s">${esc(it.subtitle)}</div>` : ""}</div>
 ${it.detail ? `<div class="d">${esc(it.detail)}</div>` : ""}</div>`).join("\n");
-  return PAGE(`<div class="panel${phone ? " phone" : ""}"><div class="top"><span class="chip">${esc(pick.title)}</span><span class="filter">${esc(pick.placeholder ?? "Filter")}</span></div>
-<div class="rows">${rows}</div><div class="foot"><span>${esc(pick.confirm ?? "Open")}<span class="key">↩</span></span><span>Close<span class="key">esc</span></span></div></div>`, PALETTE_CSS);
+  return `<div class="panel${phone ? " phone" : ""}"><div class="top"><span class="chip">${esc(pick.title)}</span><span class="filter">${esc(pick.placeholder ?? "Filter")}</span></div>
+<div class="rows">${rows}</div><div class="foot"><span>${esc(pick.confirm ?? "Open")}<span class="key">↩</span></span><span>Close<span class="key">esc</span></span></div></div>`;
 }
 
-const TABS_CSS = `
-.bar { display: flex; align-items: flex-end; gap: 2px; padding: 8px 10px 0; background: #18191c; border-radius: 12px 12px 0 0;
-  border: 1px solid rgba(255, 255, 255, 0.08); border-bottom: none; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
-.tab { padding: 9px 16px 10px; border-radius: 8px 8px 0 0; color: #8f939b; font-size: 12.5px; white-space: nowrap; background: rgba(255, 255, 255, 0.025); }
+export const palette = (pick, opts) => PAGE(panel(pick, opts), PALETTE_CSS);
+
+const HERO_CSS = `
+.win { width: 1200px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
+.bar { display: flex; align-items: flex-end; gap: 2px; padding: 8px 10px 0; background: #18191c; }
+.tab { padding: 9px 14px 10px; border-radius: 8px 8px 0 0; color: #8f939b; font-size: 12px; white-space: nowrap; background: rgba(255, 255, 255, 0.025); }
 .tab.on { background: rgb(38, 39, 43); color: #f0f0f3; }
-.term { height: 26px; background: rgb(38, 39, 43); border: 1px solid rgba(255, 255, 255, 0.08); border-top: none; border-radius: 0 0 12px 12px; }
+.term { position: relative; height: 520px; background: rgb(38, 39, 43); padding: 16px 18px; box-sizing: border-box;
+  font: 12px/1.6 Menlo, monospace; color: #6f737c; white-space: pre; }
+.term .p { color: #9aa0ab; } .term .x { color: #b0605c; }
+.win .panel { position: absolute; left: 50%; top: 48px; transform: translateX(-50%); white-space: normal;
+  font: 13px/1.25 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif; }
 `;
 
-// labels: the tabs' labels, left to right; the first is the focused one.
-export function tabs(labels) {
-  return PAGE(`<div class="bar">${labels.map((l, i) => `<div class="tab${i === 0 ? " on" : ""}">${esc(l)}</div>`).join("")}</div><div class="term"></div>`, TABS_CSS);
+// The README's first picture: a Rex window whose tabs carry the labels, a
+// terminal's last lines behind, and ⌘E's palette over it.
+// labels: left to right, the first is the focused tab; lines: [text, class?].
+export function hero(labels, lines, pick, opts) {
+  const term = lines.map(([t, c]) => `<span class="${c ?? ""}">${esc(t)}</span>`).join("\n");
+  return PAGE(`<div class="win"><div class="bar">${labels.map((l, i) => `<div class="tab${i === 0 ? " on" : ""}">${esc(l)}</div>`).join("")}</div>
+<div class="term">${term}${panel(pick, opts)}</div></div>`, PALETTE_CSS + HERO_CSS);
 }

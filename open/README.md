@@ -50,7 +50,7 @@ for another device, and a one-row palette says so (`q` closes it). The
 source rows say where a pick opens (`opens on Alex’s iPhone` from the phone),
 and from the phone the title is the tab's label.
 
-Editor setting, in `~/.config/rex-mods/config.json` (else herdr-mods.json):
+Editor setting, in `~/.config/rex-mods/config.json`:
 
 ```json
 { "editor": "zed" }
@@ -60,8 +60,7 @@ Editor setting, in `~/.config/rex-mods/config.json` (else herdr-mods.json):
 or `{ "name": "Helix", "command": ["wezterm", "start", "--", "hx", "{path}:{line}"] }`,
 or `{ "name": "BBEdit", "app": "BBEdit" }`. None set: the default app for all.
 
-It binds no key: ⌘E is the one key, and Rex's own ⌘R (Refresh Sessions)
-is untouched.
+It binds no key: ⌘E is the one key.
 
 Shell: `rxo help` (`rxo list --json`, `rxo open <path> --line N`). The CLI
 is Rust (`src/`; install.sh builds it into `target/release`); `test/` runs it

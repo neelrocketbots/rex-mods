@@ -1,8 +1,7 @@
 # worktree
 
 One git worktree per Linear issue, PR or branch, at `<repo>/.worktrees/<name>`,
-each in its own tab of the repo's Rex session. The same rules as herdr-mods'
-issue-worktree, so worktrees made by either look the same.
+each in its own tab of the repo's Rex session.
 
 - **Rex**: ⌘E's Worktrees… ([`work`](../work)), or "Worktree: New or
   Open…" in the command palette (`worktree_open`, no key of its own), in any
@@ -40,8 +39,7 @@ issue-worktree, so worktrees made by either look the same.
   view first (`Worktrees · storefront`). From the phone the details are
   shorter (`merged · clean up`, `done`, `review · 5h`), with the PR's number
   first in the subtitle and a PR's author last.
-  Typed text that matches nothing is a new branch. Rex's own ⌘W stays
-  Close (see the main README for its 14-day reminder). Pick a worktree, one of your
+  Typed text that matches nothing is a new branch. Pick a worktree, one of your
   open Linear issues, an open PR, or type a branch name.
 - **Shell**: `wt help`.
 
@@ -55,8 +53,7 @@ issue-worktree, so worktrees made by either look the same.
 | `flight/cart-polish`, origin has it | that branch, tracking origin's (`tracks: true`) | `.worktrees/cart-polish` | `origin/master` (where its work lands) |
 
 `origin/master` is `origin/main` in a repo that has no master. The base is
-fetched first and recorded in `git config branch.<b>.herdrBase` (the key
-issue-worktree uses). `.worktrees/` goes in `.git/info/exclude` unless the
+fetched first and recorded in `git config branch.<b>.herdrBase`. `.worktrees/` goes in `.git/info/exclude` unless the
 repo ignores it. Untracked `.env*` files at the root are copied. An existing
 worktree is opened as it is. A typed branch that origin already has (a
 remote-tracking ref here, else origin's own answer) is checked out tracking

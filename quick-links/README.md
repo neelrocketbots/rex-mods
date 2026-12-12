@@ -88,7 +88,7 @@ this Mac's clipboard gets it too), and a one-row palette says `Copied link ·
 couldn't open it on Alex's iPhone`. Whether the iOS app puts it on the
 phone's pasteboard is up to the app.
 
-Your links, in `~/.config/rex-mods/config.json` (else herdr-mods.json):
+Your links, in `~/.config/rex-mods/config.json`:
 
 ```json
 { "links": { "acme/web": [{ "label": "Staging", "url": "https://staging.acme.dev/{branch}", "pin": true }] },

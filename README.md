@@ -6,6 +6,39 @@ labels show where each piece of work stands (PR, CI, review, Linear and
 git) and get you to it, its links or its files, from the Mac or the Rex
 iPhone app.
 
+![A Rex window: tabs labelled with each worktree's PR, CI, review and git state, and ⌘E's menu open over the terminal of MOSS-438](docs/images/hero.png)
+
+## Install
+
+```sh
+git clone https://github.com/neelrocketbots/rex-mods ~/Dev/rex-mods
+cd ~/Dev/rex-mods
+sh install.sh                 # every unit
+sh install.sh worktree open   # or some
+sh install.sh --uninstall     # take it all out (or name units)
+```
+
+`install.sh` does the following:
+- Builds the CLIs (`cargo build --release`) and links each unit's (`wt`, `ql`, `rxo`, `work`) from `target/release`
+  into `~/.local/bin`.
+- Adds a few tagged lines to `~/.config/rex/init.lua`: a `require` per unit
+  and ⌘E. The file is backed up first, and the lines are never added twice
+  and are removed again if `rex config check` fails.
+- `--uninstall` takes every tagged line out, ⌘E too.
+- Reloads Rex.
+- For quick-links, starts the label updater as a LaunchAgent
+  (`com.rex-mods.labels`).
+
+Rex runs the Lua straight from this folder and the CLIs from
+`target/release`, so `cargo build --release` puts a change to the Rust live.
+After changing Lua, run `rex config reload`. After changing `labels.lua`,
+run `launchctl kickstart -k gui/$(id -u)/com.rex-mods.labels`.
+
+Needs macOS, Rex 1.0+, Rust (to build; [rustup](https://rustup.rs)), `git`,
+and `gh` signed in. The only crates are `serde` and `serde_json`. The CLIs
+are Rust: each answers from its cache in about 60–190 ms and ⌘E opens in
+about 270 ms on a busy Mac. Node isn't needed to run them.
+
 ## Keys
 
 | Key | What it does |
@@ -99,9 +132,9 @@ the tab's last screen with Ask, Start and Do, credentials redacted; off, the
 rows made from the screen (its links, its files) stay home too. Each is
 also hidden when its program isn't on `PATH`.
 
-The palettes ⌘E replaced stay in the command palette with no key, their
-args as before: `worktree_open` (Worktree: New or Open…), `links_open`
-(Links…) and `open_file` (Open…).
+Each unit's own palette is in the command palette too, with no key:
+`worktree_open` (Worktree: New or Open…), `links_open` (Links…) and
+`open_file` (Open…).
 
 **Tab labels** ([`quick-links`](quick-links)): a background updater keeps
 each repo tab's label current, for example
@@ -141,46 +174,9 @@ make the list again.
 
 ![⌘E on the phone in MOSS-438: the same categories with shorter rows, and Other tab… last](docs/images/work-phone.png)
 
-## Install
-
-```sh
-git clone https://github.com/neelrocketbots/rex-mods ~/Dev/rex-mods
-cd ~/Dev/rex-mods
-sh install.sh                 # every unit
-sh install.sh worktree open   # or some
-sh install.sh --uninstall     # take it all out (or name units)
-```
-
-`install.sh` does the following:
-- Builds the CLIs (`cargo build --release`) and links each unit's (`wt`, `ql`, `rxo`, `work`) from `target/release`
-  into `~/.local/bin`.
-- Adds a few tagged lines to `~/.config/rex/init.lua`: a `require` per unit,
-  ⌘E, and the ⌘W guard with its last day (install day + 14; a later
-  install keeps that day, and drops the guard once it's past). It removes
-  the keys older versions bound (⌘W, ⌃⌘W, ⌘L, ⌘R, ⇧⌘R), so Rex's own come
-  back. The file is backed up first, and the lines are never added twice
-  and are removed again if `rex config check` fails.
-- `--uninstall` takes every tagged line out (⌘E and the guard too), so
-  nothing of Rex's stays moved.
-- Reloads Rex.
-- For quick-links, starts the label updater as a LaunchAgent
-  (`com.rex-mods.labels`).
-
-Rex runs the Lua straight from this folder and the CLIs from
-`target/release`, so `cargo build --release` puts a change to the Rust live.
-After changing Lua, run `rex config reload`. After changing `labels.lua`,
-run `launchctl kickstart -k gui/$(id -u)/com.rex-mods.labels`.
-
-Needs macOS, Rex 1.0+, Rust (to build; [rustup](https://rustup.rs)), `git`,
-and `gh` signed in. The only crates are `serde` and `serde_json`. The CLIs
-are Rust: each answers from its cache in about 60–190 ms and ⌘E opens in
-about 270 ms on a busy Mac. Node isn't needed to run them.
-
 ## Settings
 
-Settings live in `~/.config/rex-mods/config.json`. Every key is optional. If
-the file doesn't exist, herdr-mods' `~/.config/herdr-app/herdr-mods.json` is
-read instead.
+Settings live in `~/.config/rex-mods/config.json`. Every key is optional.
 
 ```jsonc
 {
@@ -200,8 +196,7 @@ is one of the workspace's teams, which are looked up once a day. That way
 `http-client-4` or `release-v1-6-0` aren't read as issues.
 
 **Linear API key** (optional): put a personal API key in `$LINEAR_API_KEY`
-or in the Keychain under `rex-mods-linear`. herdr-mods' `herdr-mods-linear`
-entry still works as a fallback.
+or in the Keychain under `rex-mods-linear`.
 
 ```sh
 security add-generic-password -a "$USER" -s rex-mods-linear -w
