@@ -23,8 +23,8 @@ if (!existsSync(CHROME)) { console.error(`No Chrome at ${CHROME} (set CHROME to 
 const w = await build({ log: (m) => console.error(`… ${m}`) });
 const shots = {};
 try {
-  // Paths in the demo world read as if it lived in ~/Dev.
-  const home = (x) => JSON.parse(JSON.stringify(x).replaceAll(w.root, "~/Dev/storefront"));
+  // Paths in the demo world read as if it lived in the home folder.
+  const home = (x) => JSON.parse(JSON.stringify(x).replaceAll(w.root, "~/storefront"));
   // A busy machine misses ⌘E's 200 ms deadline and the title says so: not part of the picture.
   const last = (picks) => { const p = home(picks[picks.length - 1]); return { ...p, title: String(p.title ?? "").replace(" · loading", "") }; };
   console.error("… palettes");
@@ -46,9 +46,9 @@ try {
   shots["work-phone"] = palette(last(await w.settle("work_open", [], ["remote=yes"])), phone);
   // The hero: the tabs' labels, a terminal behind, and ⌘E over it.
   const label = (k) => w.label(w.wts[k]);
-  const term = [["~/Dev/storefront/.worktrees/MOSS-438 ❯ pnpm test card-form", "p"], [""], [" FAIL  src/checkout/CardForm.test.tsx:42", "x"],
+  const term = [["~/storefront/.worktrees/MOSS-438 ❯ pnpm test card-form", "p"], [""], [" FAIL  src/checkout/CardForm.test.tsx:42", "x"],
     ["   expected \"Card number is too short\" to be in the document"], [" FAIL  src/checkout/validate.ts:18", "x"], [""], [" Tests  2 failed | 31 passed (33)"], [""],
-    ["~/Dev/storefront/.worktrees/MOSS-438 ❯ ", "p"]];
+    ["~/storefront/.worktrees/MOSS-438 ❯ ", "p"]];
   shots["hero"] = hero(["MOSS-438", "MOSS-441", "checkout-redesign", "MOSS-445", "MOSS-433"].map(label), term, workPick, menu);
 } finally {
   w.stop();
