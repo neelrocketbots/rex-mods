@@ -1,5 +1,9 @@
 # rex-mods
 
+[![CI](https://github.com/neelrocketbots/rex-mods/actions/workflows/ci.yml/badge.svg)](https://github.com/neelrocketbots/rex-mods/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/neelrocketbots/rex-mods)](https://github.com/neelrocketbots/rex-mods/releases)
+[![License](https://img.shields.io/github/license/neelrocketbots/rex-mods)](LICENSE)
+
 Add-ons for [Rex](https://www.superlogical.com/rex), the terminal multiplexer,
 built around one git worktree per Linear issue. One key, ⌘E, and live tab
 labels show where each piece of work stands (PR, CI, review, Linear and
@@ -236,6 +240,10 @@ npm test                      # builds the CLIs, then the black-box tests, one f
 cargo test            # the Rust unit tests
 sh scripts/screenshots.sh   # the README's images in docs/images/, from demo data
 ```
+
+Releases are cut by [Release Please](https://github.com/googleapis/release-please): commits in
+[Conventional Commits](https://www.conventionalcommits.org) form feed a release PR, and merging it
+tags the version and publishes the release.
 
 The full check takes about 3 minutes on a busy Mac. It runs clippy, `cargo test`
 and the black-box test files side by side once the release build is done, then the
