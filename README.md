@@ -241,10 +241,6 @@ cargo test            # the Rust unit tests
 sh scripts/screenshots.sh   # the README's images in docs/images/, from demo data
 ```
 
-Releases are cut by [Release Please](https://github.com/googleapis/release-please): commits in
-[Conventional Commits](https://www.conventionalcommits.org) form feed a release PR, and merging it
-tags the version and publishes the release.
-
 The full check takes about 3 minutes on a busy Mac. It runs clippy, `cargo test`
 and the black-box test files side by side once the release build is done, then the
 wall-clock tests (`*.serial.test.mjs`: ⌘E's speed, the sources' deadlines) one at a time on a
